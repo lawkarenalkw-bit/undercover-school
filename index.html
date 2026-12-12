@@ -1,0 +1,1452 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>逃學威龍：臥底風雲 · 90年代校園臥底大作戰</title>
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#2e5e4e" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#f3e9cf; --paper:#fdf8e7; --paper2:#f7efdb; --ink:#26221a; --ink-soft:#5c5546;
+        --chalk:#2e5e4e; --chalk-deep:#1f4436; --red:#bc3a2a; --red-deep:#93301f;
+        --yellow:#f0b41c; --yellow-soft:#fbe3a1; --blue:#2f5d8a; --line:#26221a;
+        --card:#fffdf4; --shadow:5px 5px 0 rgba(38,34,26,.9);
+        --danger:#bc3a2a; --ok:#2e7d4f;
+        --bar-bg:#e7dcbb;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#171512; --paper:#23201a; --paper2:#2a2620; --ink:#f0e8d5; --ink-soft:#bdb29a;
+          --chalk:#3f8268; --chalk-deep:#2a5a48; --red:#d95a43; --red-deep:#b8462f;
+          --yellow:#f0b41c; --yellow-soft:#6b5720; --blue:#6ea3d8; --line:#0d0c0a;
+          --card:#2b2721; --shadow:5px 5px 0 rgba(0,0,0,.85);
+          --bar-bg:#3a352b; --ok:#57b87e;
+        }
+      }
+      *{box-sizing:border-box}
+      html,body{margin:0;padding:0}
+      body{
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;
+        -webkit-font-smoothing:antialiased;
+        background-image:radial-gradient(rgba(38,34,26,.06) 1px, transparent 1.4px);
+        background-size:22px 22px;
+      }
+      button{font-family:inherit;cursor:pointer;min-height:44px}
+      .wrap{max-width:920px;margin:0 auto;padding:14px 14px 40px}
+
+      /* ---------- 通用 ---------- */
+      .hidden{display:none !important}
+      .stamp{
+        display:inline-block;border:2.5px solid var(--red);color:var(--red);
+        padding:2px 10px;font-weight:900;letter-spacing:.14em;font-size:13px;
+        transform:rotate(-3deg);border-radius:4px;background:transparent;
+      }
+      .btn{
+        border:2.5px solid var(--line);background:var(--card);color:var(--ink);
+        font-weight:700;font-size:16px;padding:10px 18px;border-radius:10px;
+        box-shadow:3px 3px 0 rgba(38,34,26,.85);transition:transform .06s, box-shadow .06s;
+      }
+      .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(38,34,26,.85)}
+      .btn.primary{background:var(--red);color:#fff;border-color:var(--line)}
+      .btn.chalk{background:var(--chalk);color:#fff}
+      .btn.yellow{background:var(--yellow);color:#26221a}
+      .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+      .btn.small{min-height:40px;font-size:14px;padding:7px 13px}
+
+      /* ---------- 開場 ---------- */
+      #startScreen{padding-top:10px}
+      .title-card{
+        background:var(--paper);border:3px solid var(--line);border-radius:14px;
+        box-shadow:var(--shadow);padding:26px 22px 22px;position:relative;overflow:hidden;
+      }
+      .title-card::before{
+        content:"";position:absolute;inset:0;pointer-events:none;
+        background:repeating-linear-gradient(transparent 0 27px, rgba(47,93,138,.13) 27px 28px);
+      }
+      .kicker{font-size:13px;font-weight:900;letter-spacing:.3em;color:var(--chalk);margin:0 0 6px}
+      h1.game-title{
+        font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(44px,11vw,76px);
+        line-height:1.05;margin:0;color:var(--ink);position:relative;
+      }
+      h1.game-title .dragon{color:var(--red)}
+      .subtitle{font-size:clamp(15px,4vw,19px);font-weight:700;margin:10px 0 0;color:var(--ink-soft)}
+      .brief{
+        margin-top:18px;background:var(--chalk-deep);color:#f4efdd;border-radius:10px;
+        padding:16px 18px;font-size:15.5px;line-height:1.75;position:relative;border:2.5px solid var(--line);
+      }
+      .brief b{color:var(--yellow)}
+      .brief .brief-head{font-weight:900;letter-spacing:.2em;font-size:12.5px;color:var(--yellow-soft);margin-bottom:6px}
+      .howto{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;position:relative}
+      .howto .h{
+        background:var(--card);border:2.5px solid var(--line);border-radius:10px;padding:12px 12px 10px;
+        box-shadow:3px 3px 0 rgba(38,34,26,.8);
+      }
+      .howto .h .t{font-weight:900;font-size:16px;margin-bottom:4px}
+      .howto .h .t span{color:var(--red)}
+      .howto .h p{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink-soft)}
+      @media (max-width:640px){.howto{grid-template-columns:1fr}}
+      .start-actions{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;position:relative}
+      .start-actions .btn{font-size:18px;padding:13px 26px}
+      .file-note{font-size:13px;color:var(--ink-soft)}
+      .cast{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;position:relative}
+      .cast .person{
+        display:flex;align-items:center;gap:9px;background:var(--paper2);
+        border:2px solid var(--line);border-radius:999px;padding:5px 14px 5px 6px;font-size:14px;font-weight:700;
+      }
+      .avatar{
+        width:38px;height:38px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+        font-weight:900;font-size:17px;color:#fff;border:2px solid var(--line);
+      }
+      .av-star{background:var(--red)} .av-uncle{background:#8a6d2f} .av-head{background:var(--blue)}
+      .av-girl{background:#b85c8a} .av-fly{background:#4a4a52} .av-janitor{background:#6b7c59}
+
+      /* ---------- HUD ---------- */
+      #gameScreen{padding-top:2px}
+      .hud{
+        background:var(--paper);border:3px solid var(--line);border-radius:12px;box-shadow:var(--shadow);
+        padding:12px 14px;display:flex;flex-direction:column;gap:10px;
+      }
+      .hud-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+      .day-badge{
+        background:var(--ink);color:var(--paper);font-weight:900;padding:5px 13px;border-radius:7px;
+        font-size:15px;letter-spacing:.06em;white-space:nowrap;
+      }
+      @media (prefers-color-scheme: dark){.day-badge{background:var(--yellow);color:#26221a}}
+      .ap-pips{display:flex;align-items:center;gap:5px;font-size:13.5px;font-weight:700}
+      .pip{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);background:var(--yellow)}
+      .pip.used{background:transparent;opacity:.35}
+      .hud-stats{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+      .stat-chip{
+        border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13.5px;font-weight:800;
+        background:var(--card);white-space:nowrap;
+      }
+      .stat-chip b{color:var(--red)}
+      .exposure-row{display:flex;align-items:center;gap:10px}
+      .exposure-row .lbl{font-size:13px;font-weight:900;white-space:nowrap;letter-spacing:.05em}
+      .bar{flex:1;height:16px;border:2.5px solid var(--line);border-radius:999px;background:var(--bar-bg);overflow:hidden}
+      .bar > div{height:100%;background:var(--ok);width:0%;transition:width .5s ease}
+      .bar > div.warn{background:var(--yellow)}
+      .bar > div.hot{background:var(--danger)}
+      .exposure-row .pct{font-weight:900;font-size:14px;min-width:44px;text-align:right}
+
+      /* ---------- 場景 ---------- */
+      .scene-frame{
+        margin-top:14px;border:3px solid var(--line);border-radius:14px;overflow:hidden;
+        box-shadow:var(--shadow);background:#a8c8b8;position:relative;
+      }
+      .scene-frame svg{display:block;width:100%;height:auto}
+      .scene-tag{
+        position:absolute;top:10px;left:10px;background:var(--ink);color:#fdf8e7;font-weight:900;
+        padding:5px 13px;border-radius:7px;font-size:14.5px;letter-spacing:.08em;border:2px solid rgba(255,255,255,.25);
+      }
+      @media (prefers-color-scheme: dark){.scene-tag{background:#0d0c0a}}
+
+      /* ---------- 對話 / 事件 ---------- */
+      .dialogue{
+        margin-top:14px;background:var(--paper);border:3px solid var(--line);border-radius:14px;
+        box-shadow:var(--shadow);padding:18px 18px 14px;
+      }
+      .speaker{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+      .speaker .avatar{width:42px;height:42px;font-size:19px}
+      .speaker .who{font-weight:900;font-size:17px}
+      .speaker .role{font-size:12.5px;color:var(--ink-soft);font-weight:700}
+      .event-title{font-family:"Noto Serif TC",serif;font-size:21px;font-weight:900;margin:2px 0 8px}
+      .event-text{font-size:16px;line-height:1.85;margin:0;white-space:pre-line}
+      .result-box{
+        margin-top:12px;border:2.5px dashed var(--chalk);border-radius:10px;padding:12px 14px;
+        background:var(--paper2);font-size:15px;line-height:1.75;white-space:pre-line;
+      }
+      .result-box.bad{border-color:var(--red)}
+      .gain-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+      .gain{
+        font-size:13px;font-weight:900;border:2px solid var(--line);border-radius:999px;padding:3px 11px;background:var(--card);
+      }
+      .gain.good{color:var(--ok)} .gain.bad{color:var(--red)} .gain.clue{background:var(--yellow);color:#26221a}
+      .choices{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+      .choice-btn{
+        text-align:left;border:2.5px solid var(--line);background:var(--card);border-radius:11px;
+        padding:13px 16px;font-size:16px;font-weight:700;line-height:1.5;color:var(--ink);
+        box-shadow:3px 3px 0 rgba(38,34,26,.85);transition:transform .06s, box-shadow .06s;
+        display:flex;gap:10px;align-items:flex-start;
+      }
+      .choice-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(38,34,26,.85)}
+      .choice-btn .no{
+        flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--chalk);color:#fff;
+        display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;margin-top:1px;
+      }
+      .choice-btn small{display:block;font-weight:500;color:var(--ink-soft);font-size:13px;margin-top:2px}
+      .pager-hint{font-size:13.5px;color:var(--ink-soft);margin-top:10px;line-height:1.6}
+
+      /* ---------- 工具列 / 地圖 ---------- */
+      .toolbar{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+      .toolbar .btn{flex:1;min-width:130px}
+      .map-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+      @media (max-width:640px){.map-grid{grid-template-columns:repeat(2,1fr)}}
+      .loc-btn{
+        border:2.5px solid var(--line);background:var(--card);border-radius:11px;padding:12px 10px 10px;
+        text-align:left;box-shadow:3px 3px 0 rgba(38,34,26,.85);color:var(--ink);
+      }
+      .loc-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(38,34,26,.85)}
+      .loc-btn .loc-name{font-weight:900;font-size:16.5px;display:block}
+      .loc-btn .loc-desc{font-size:12.5px;color:var(--ink-soft);display:block;margin-top:2px;line-height:1.5}
+      .loc-btn .loc-flag{font-size:12px;font-weight:900;color:var(--red);display:block;margin-top:5px;min-height:15px}
+      .loc-btn.done{opacity:.55}
+      .panel{
+        margin-top:14px;background:var(--paper);border:3px solid var(--line);border-radius:14px;
+        box-shadow:var(--shadow);padding:16px 18px;
+      }
+      .panel h3{margin:0 0 4px;font-family:"Noto Serif TC",serif;font-size:19px}
+      .panel .sub{font-size:13.5px;color:var(--ink-soft);margin:0 0 6px}
+
+      /* ---------- Modal ---------- */
+      .overlay{
+        position:fixed;inset:0;background:rgba(18,16,12,.66);z-index:50;
+        display:flex;align-items:flex-end;justify-content:center;padding:0;
+      }
+      @media (min-width:700px){.overlay{align-items:center;padding:20px}}
+      .modal{
+        background:var(--paper);border:3px solid var(--line);border-radius:16px 16px 0 0;
+        width:100%;max-width:640px;max-height:88vh;overflow-y:auto;padding:22px 20px calc(24px + env(safe-area-inset-bottom));
+        box-shadow:0 -6px 0 rgba(0,0,0,.25);
+      }
+      @media (min-width:700px){.modal{border-radius:16px;box-shadow:var(--shadow)}}
+      .modal{position:relative}
+      .modal-x{
+        position:sticky;top:0;float:right;width:42px;height:42px;min-height:42px;border-radius:50%;
+        border:2.5px solid var(--line);background:var(--red);color:#fff;font-size:21px;font-weight:900;
+        display:flex;align-items:center;justify-content:center;z-index:2;line-height:1;
+      }
+      .modal h3{margin:0 0 6px;font-family:"Noto Serif TC",serif;font-size:22px}
+      .modal .body-text{font-size:15.5px;line-height:1.8;white-space:pre-line}
+      .modal .actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+      .clue-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+      .clue-item{
+        border:2.5px solid var(--line);border-radius:10px;padding:11px 13px;background:var(--card);
+        font-size:15px;line-height:1.65;
+      }
+      .clue-item .ct{font-weight:900;display:block;margin-bottom:2px}
+      .clue-item.locked{opacity:.55;border-style:dashed}
+      .suspect{
+        border:2.5px solid var(--line);border-radius:11px;padding:13px 15px;background:var(--card);margin-top:10px;
+        font-size:15px;line-height:1.7;width:100%;text-align:left;color:var(--ink);
+      }
+      .suspect .sn{font-weight:900;font-size:17px;display:block}
+      .suspect:active{transform:translate(1px,1px)}
+
+      /* ---------- 潛行小遊戲 ---------- */
+      .stealth-track{
+        position:relative;height:46px;border:3px solid var(--line);border-radius:10px;
+        background:var(--bar-bg);margin:18px 0 8px;overflow:hidden;
+      }
+      .stealth-zone{position:absolute;top:0;bottom:0;background:var(--ok);opacity:.85}
+      .stealth-marker{
+        position:absolute;top:3px;bottom:3px;width:10px;border-radius:5px;background:var(--red);
+        border:2px solid #fff;left:0%;
+      }
+      .stealth-labels{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+      /* 鎖定小遊戲彈窗：置中顯示，確保個掣唔會俾畫面底部遮住 */
+      .overlay.center{align-items:center;padding:16px}
+      .overlay.center .modal{border-radius:16px}
+      .no-select{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+      .stealth-track{cursor:pointer;touch-action:manipulation}
+      .st-hint{font-size:14.5px;font-weight:800;color:var(--red);margin:10px 0 0;line-height:1.6}
+      .st-actions{position:sticky;bottom:0;background:var(--paper);padding-top:10px;z-index:3}
+      .st-stop{flex:1;width:100%;min-height:60px;font-size:21px;font-weight:900}
+      @media (prefers-reduced-motion: no-preference){
+        .st-stop{animation:stPulse 1.1s ease-in-out infinite}
+        @keyframes stPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+      }
+      .quiz-opt{width:100%;margin-top:9px}
+
+      /* ---------- 結局 ---------- */
+      .ending-badge{font-size:15px}
+      .score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+      .score-grid .sc{
+        border:2.5px solid var(--line);border-radius:11px;background:var(--card);padding:12px;text-align:center;
+      }
+      .score-grid .sc .v{font-family:"Noto Serif TC",serif;font-size:28px;font-weight:900;display:block}
+      .score-grid .sc .k{font-size:13px;font-weight:700;color:var(--ink-soft)}
+      .rank-big{
+        font-family:"Noto Serif TC",serif;font-size:64px;font-weight:900;color:var(--red);line-height:1;
+      }
+      /* ---------- Toast ---------- */
+      #toast{
+        position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(90px);z-index:80;
+        background:var(--ink);color:var(--paper);font-weight:800;font-size:15px;padding:12px 20px;border-radius:999px;
+        border:2.5px solid var(--line);box-shadow:var(--shadow);transition:transform .3s ease;max-width:92vw;text-align:center;
+      }
+      @media (prefers-color-scheme: dark){#toast{background:var(--yellow);color:#26221a}}
+      #toast.show{transform:translateX(-50%) translateY(0)}
+      .footer-note{text-align:center;font-size:12.5px;color:var(--ink-soft);margin-top:22px;line-height:1.7}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ============ 開場 ============ -->
+      <section id="startScreen">
+        <div class="title-card">
+          <p class="kicker">1994 · 香港 · 某中學</p>
+          <h1 class="game-title">逃學<span class="dragon">威龍</span></h1>
+          <p class="subtitle">臥底風雲 —— 精英警員扮轉校生入名校查案：查案 × 搞笑 × 潛行，三樣撈埋！</p>
+          <div class="cast">
+            <span class="person"><span class="avatar av-star">星</span>你 · 臥底阿 Sir「阿星」</span>
+            <span class="person"><span class="avatar av-uncle">達</span>達叔 · 校工拍檔</span>
+            <span class="person"><span class="avatar av-head">嚴</span>嚴主任 · 訓導主任</span>
+          </div>
+          <div class="brief">
+            <div class="brief-head">機密任務簡報 · 只准睇一次</div>
+            期末考試卷昨晚喺教員室俾人偷走 —— 表面上只係一疊紙，但情報顯示，背後牽涉一個<b>跨校賣卷犯罪集團</b>，偷卷只係佢哋嘅第一步。上頭派你呢位精英警員扮中四轉校生，潛入呢間傳統名校，<b>3 日之內</b>搵齊線索、點出內鬼。
+            你嘅拍檔<b>達叔</b>扮校工喺校內接應，又喺學校隔籬茶餐廳同你密斟 —— 不過佢成日恰眼瞓，靠唔靠得住就睇你彩數。
+            你本來只打算臥底幾星期，點知返下返下，你竟然比真學生更投入呢間學校……最緊要記住：<b>唔好俾人識穿你係差人</b>。曝光度爆錶，任務即刻玩完！
+          </div>
+          <div class="howto">
+            <div class="h"><p class="t"><span>一、</span>查案解謎</p><p>每日有 4 格行動力，去課室、走廊、小食部、操場、圖書館同教員室搜證。6 條關鍵線索，集齊至少 4 條先可以指證真兇。搵到鞋印同指紋之後，仲可以同三個嫌疑人逐個做鑑證比對，啱咗先鎖得住人。</p></div>
+            <div class="h"><p class="t"><span>二、</span>搞笑日常</p><p>身手了得嘅差人扮乖學生：對住罪犯毫不畏懼，對住訓導主任就手忙腳亂；仲要用查案方法處理學生小事。考試嗰陣仲要幫同學傳紙仔，俾監考捉到就大鑊。笑點愈高，結局評級愈高。</p></div>
+            <div class="h"><p class="t"><span>三、</span>潛行匿埋</p><p>撞正嚴主任巡樓，要玩「潛行一掣」：等指標入綠區，撳紅色大掣（或者撳條軌）撳停佢。失手就會加曝光度，爆 100% 即刻 GG。</p></div>
+          </div>
+          <div class="start-actions">
+            <button class="btn primary" id="btnStart">開始任務 · 返學！</button>
+            <span class="file-note">三條線同時行：校園喜劇線（笑點）· 臥底調查線（線索）· 人物關係線（人緣）｜全程約 12 分鐘 · 唔使登記 · 進度只留喺今次遊玩</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 遊戲主畫面 ============ -->
+      <section id="gameScreen" class="hidden">
+        <div class="hud">
+          <div class="hud-top">
+            <span class="day-badge" id="hudDay">第 1 日 · 星期一</span>
+            <span class="ap-pips" id="hudAp"></span>
+            <div class="hud-stats">
+              <span class="stat-chip">線索 <b id="hudClues">0 / 6</b></span>
+              <span class="stat-chip">笑點 <b id="hudFunny">0</b></span>
+              <span class="stat-chip">Call 達叔 <b id="hudCalls">3</b> 次</span>
+            </div>
+          </div>
+          <div class="exposure-row">
+            <span class="lbl">身份曝光度</span>
+            <div class="bar"><div id="exposureBar"></div></div>
+            <span class="pct" id="exposurePct">0%</span>
+          </div>
+        </div>
+
+        <div class="scene-frame">
+          <span class="scene-tag" id="sceneTag">課室 · 4B 班</span>
+          <!-- 課室 -->
+          <svg id="scene-classroom" viewBox="0 0 800 420" role="img" aria-label="課室場景">
+            <rect width="800" height="420" fill="#b9d3c0"/>
+            <rect x="0" y="300" width="800" height="120" fill="#c9a876"/>
+            <rect x="90" y="36" width="470" height="220" rx="8" fill="#2e5e4e" stroke="#5a4632" stroke-width="10"/>
+            <text x="130" y="95" font-size="30" fill="#f4efdd" font-family="serif" font-weight="bold">學海無涯</text>
+            <text x="130" y="145" font-size="21" fill="#dfe8d8">今日測驗範圍：第 4 課</text>
+            <text x="130" y="185" font-size="21" fill="#dfe8d8">值日生：阿星（新嚟嘅？）</text>
+            <rect x="600" y="36" width="130" height="220" fill="#e9dfc2" stroke="#5a4632" stroke-width="6"/>
+            <line x1="665" y1="36" x2="665" y2="256" stroke="#5a4632" stroke-width="4"/>
+            <line x1="600" y1="146" x2="730" y2="146" stroke="#5a4632" stroke-width="4"/>
+            <circle cx="740" cy="70" r="26" fill="#fdf8e7" stroke="#5a4632" stroke-width="5"/>
+            <line x1="740" y1="70" x2="740" y2="52" stroke="#26221a" stroke-width="4"/>
+            <line x1="740" y1="70" x2="754" y2="78" stroke="#26221a" stroke-width="4"/>
+            <g fill="#8a6844" stroke="#5a4632" stroke-width="4">
+              <rect x="110" y="300" width="120" height="18" rx="4"/><rect x="290" y="300" width="120" height="18" rx="4"/><rect x="470" y="300" width="120" height="18" rx="4"/>
+              <rect x="180" y="352" width="120" height="18" rx="4"/><rect x="360" y="352" width="120" height="18" rx="4"/><rect x="540" y="352" width="120" height="18" rx="4"/>
+            </g>
+            <path d="M640 300 l34 -14 -6 14 6 8 z" fill="#fff" stroke="#999" stroke-width="2"/>
+            <rect x="636" y="318" width="46" height="60" rx="6" fill="#bc3a2a"/>
+            <text x="659" y="356" text-anchor="middle" font-size="22" fill="#fff" font-weight="bold">書</text>
+          </svg>
+          <!-- 走廊 -->
+          <svg id="scene-corridor" viewBox="0 0 800 420" role="img" aria-label="學校走廊場景" class="hidden">
+            <rect width="800" height="420" fill="#d8cfb2"/>
+            <rect x="0" y="310" width="800" height="110" fill="#9a8f74"/>
+            <g stroke="#5a4632" stroke-width="5">
+              <rect x="40" y="90" width="105" height="220" fill="#7a9a5b"/><rect x="155" y="90" width="105" height="220" fill="#7a9a5b"/>
+              <rect x="540" y="90" width="105" height="220" fill="#7a9a5b"/><rect x="655" y="90" width="105" height="220" fill="#7a9a5b"/>
+            </g>
+            <g fill="#3c3c40"><circle cx="128" cy="200" r="6"/><circle cx="243" cy="200" r="6"/><circle cx="628" cy="200" r="6"/><circle cx="743" cy="200" r="6"/></g>
+            <rect x="300" y="80" width="200" height="150" fill="#fdf8e7" stroke="#5a4632" stroke-width="6"/>
+            <text x="400" y="118" text-anchor="middle" font-size="22" font-weight="bold" fill="#bc3a2a">佈告板</text>
+            <text x="322" y="152" font-size="16" fill="#26221a">· 期末試時間表</text>
+            <text x="322" y="180" font-size="16" fill="#26221a">· 失物招領：水壺一個</text>
+            <text x="322" y="208" font-size="16" fill="#26221a">· 紙飛機一律充公！</text>
+            <rect x="330" y="300" width="140" height="26" rx="6" fill="#f0b41c" stroke="#5a4632" stroke-width="3" transform="rotate(-4 400 313)"/>
+            <text x="400" y="319" text-anchor="middle" font-size="15" font-weight="bold" fill="#26221a" transform="rotate(-4 400 313)">影印收據？</text>
+          </svg>
+          <!-- 小食部 -->
+          <svg id="scene-tuckshop" viewBox="0 0 800 420" role="img" aria-label="小食部場景" class="hidden">
+            <rect width="800" height="420" fill="#e8d9ae"/>
+            <rect x="0" y="320" width="800" height="100" fill="#b39b6d"/>
+            <rect x="120" y="60" width="560" height="60" fill="#bc3a2a"/>
+            <text x="400" y="102" text-anchor="middle" font-size="34" font-weight="bold" fill="#fdf8e7" letter-spacing="8">小 食 部</text>
+            <rect x="100" y="120" width="600" height="20" fill="#8a6844"/>
+            <rect x="140" y="230" width="520" height="90" fill="#fdf8e7" stroke="#5a4632" stroke-width="5"/>
+            <g>
+              <rect x="170" y="252" width="52" height="44" rx="6" fill="#f0b41c"/><rect x="238" y="252" width="52" height="44" rx="6" fill="#7a9a5b"/>
+              <rect x="306" y="252" width="52" height="44" rx="6" fill="#2f5d8a"/><rect x="374" y="252" width="52" height="44" rx="6" fill="#bc3a2a"/>
+              <rect x="442" y="252" width="52" height="44" rx="6" fill="#b85c8a"/><rect x="510" y="252" width="52" height="44" rx="6" fill="#e07b39"/>
+            </g>
+            <text x="400" y="242" text-anchor="middle" font-size="16" fill="#5c5546">魚蛋 $3 · 燒賣 $3 · 檸檬茶 $4 · 白紙影印 ……？</text>
+            <circle cx="700" cy="200" r="30" fill="#f2c894" stroke="#5a4632" stroke-width="4"/>
+            <path d="M668 190 a32 22 0 0 1 64 0 z" fill="#4a4a52"/>
+            <text x="700" y="262" text-anchor="middle" font-size="16" font-weight="bold" fill="#26221a">阿姐</text>
+          </svg>
+          <!-- 操場 -->
+          <svg id="scene-playground" viewBox="0 0 800 420" role="img" aria-label="操場場景" class="hidden">
+            <rect width="800" height="230" fill="#a9cbe8"/>
+            <rect x="0" y="230" width="800" height="190" fill="#c96f4a"/>
+            <ellipse cx="400" cy="330" rx="330" ry="66" fill="none" stroke="#fdf8e7" stroke-width="5"/>
+            <rect x="356" y="96" width="88" height="66" fill="none" stroke="#26221a" stroke-width="6"/>
+            <rect x="392" y="162" width="16" height="70" fill="#26221a"/>
+            <circle cx="400" cy="120" r="13" fill="#e07b39" stroke="#26221a" stroke-width="3"/>
+            <rect x="52" y="330" width="66" height="52" rx="6" fill="#4a4a52"/>
+            <text x="85" y="350" text-anchor="middle" font-size="13" fill="#fdf8e7" font-weight="bold">垃圾桶</text>
+            <path d="M96 322 q10 -14 22 -4 q-8 10 -22 4" fill="#3c3c40"/>
+            <g font-size="30"><text x="600" y="300" fill="#2e5e4e" font-weight="bold">🌳</text></g>
+            <rect x="586" y="306" width="120" height="16" rx="6" fill="#8a6844"/>
+          </svg>
+          <!-- 圖書館 -->
+          <svg id="scene-library" viewBox="0 0 800 420" role="img" aria-label="圖書館場景" class="hidden">
+            <rect width="800" height="420" fill="#cdbb96"/>
+            <rect x="0" y="330" width="800" height="90" fill="#8a6844"/>
+            <g stroke="#5a4632" stroke-width="6">
+              <rect x="60" y="60" width="300" height="270" fill="#a4713e"/>
+              <rect x="440" y="60" width="300" height="270" fill="#a4713e"/>
+            </g>
+            <g>
+              <rect x="78" y="86" width="24" height="70" fill="#bc3a2a"/><rect x="106" y="86" width="24" height="70" fill="#2f5d8a"/><rect x="134" y="86" width="24" height="70" fill="#7a9a5b"/><rect x="162" y="86" width="24" height="70" fill="#f0b41c"/><rect x="190" y="86" width="24" height="70" fill="#b85c8a"/><rect x="218" y="86" width="24" height="70" fill="#2e5e4e"/><rect x="246" y="86" width="24" height="70" fill="#e07b39"/><rect x="274" y="86" width="24" height="70" fill="#4a4a52"/><rect x="302" y="86" width="24" height="70" fill="#bc3a2a"/>
+              <rect x="78" y="176" width="24" height="70" fill="#2f5d8a"/><rect x="106" y="176" width="24" height="70" fill="#f0b41c"/><rect x="134" y="176" width="24" height="70" fill="#bc3a2a"/><rect x="162" y="176" width="24" height="70" fill="#2e5e4e"/><rect x="218" y="176" width="24" height="70" fill="#b85c8a"/><rect x="246" y="176" width="24" height="70" fill="#7a9a5b"/><rect x="274" y="176" width="24" height="70" fill="#e07b39"/>
+              <rect x="458" y="86" width="24" height="70" fill="#7a9a5b"/><rect x="486" y="86" width="24" height="70" fill="#bc3a2a"/><rect x="514" y="86" width="24" height="70" fill="#f0b41c"/><rect x="542" y="86" width="24" height="70" fill="#2f5d8a"/><rect x="570" y="86" width="24" height="70" fill="#e07b39"/><rect x="598" y="86" width="24" height="70" fill="#2e5e4e"/><rect x="626" y="86" width="24" height="70" fill="#b85c8a"/><rect x="654" y="86" width="24" height="70" fill="#4a4a52"/>
+              <rect x="458" y="176" width="24" height="70" fill="#f0b41c"/><rect x="486" y="176" width="24" height="70" fill="#2e5e4e"/><rect x="542" y="176" width="24" height="70" fill="#bc3a2a"/><rect x="570" y="176" width="24" height="70" fill="#7a9a5b"/><rect x="598" y="176" width="24" height="70" fill="#2f5d8a"/><rect x="654" y="176" width="24" height="70" fill="#e07b39"/>
+            </g>
+            <rect x="150" y="262" width="110" height="52" rx="5" fill="#fdf8e7" stroke="#5a4632" stroke-width="4" transform="rotate(-3 205 288)"/>
+            <text x="205" y="284" text-anchor="middle" font-size="14" font-weight="bold" fill="#26221a" transform="rotate(-3 205 288)">借書紀錄</text>
+            <text x="205" y="304" text-anchor="middle" font-size="12" fill="#5c5546" transform="rotate(-3 205 288)">《鎖匠入門》？</text>
+            <rect x="520" y="256" width="180" height="14" fill="#5a4632"/>
+            <text x="610" y="246" text-anchor="middle" font-size="17" font-weight="bold" fill="#5a4632">請保持安靜</text>
+          </svg>
+          <!-- 教員室 -->
+          <svg id="scene-staffroom" viewBox="0 0 800 420" role="img" aria-label="教員室門外場景" class="hidden">
+            <rect width="800" height="420" fill="#cfc4a4"/>
+            <rect x="0" y="330" width="800" height="90" fill="#9a8f74"/>
+            <rect x="290" y="50" width="220" height="290" fill="#7a4a2b" stroke="#4a2c14" stroke-width="8"/>
+            <rect x="322" y="82" width="156" height="86" fill="#96603a" stroke="#4a2c14" stroke-width="4"/>
+            <rect x="338" y="26" width="124" height="40" rx="6" fill="#fdf8e7" stroke="#4a2c14" stroke-width="4"/>
+            <text x="400" y="54" text-anchor="middle" font-size="23" font-weight="bold" fill="#26221a">教 員 室</text>
+            <circle cx="478" cy="215" r="11" fill="#f0b41c" stroke="#4a2c14" stroke-width="3"/>
+            <circle cx="478" cy="215" r="3.5" fill="#4a2c14"/>
+            <rect x="70" y="90" width="130" height="180" fill="#fdf8e7" stroke="#5a4632" stroke-width="5"/>
+            <text x="135" y="124" text-anchor="middle" font-size="17" font-weight="bold" fill="#bc3a2a">通告</text>
+            <text x="88" y="156" font-size="14" fill="#26221a">試卷存放期間</text>
+            <text x="88" y="180" font-size="14" fill="#26221a">閒人免進</text>
+            <text x="88" y="204" font-size="14" fill="#26221a">遺失鎖匙</text>
+            <text x="88" y="228" font-size="14" fill="#26221a">請即報總務</text>
+            <g stroke="#8a97a5" stroke-width="4" fill="none" opacity=".8">
+              <path d="M590 300 q30 -18 55 0 q-25 14 -55 0"/>
+              <path d="M610 318 q22 -12 40 0 q-18 10 -40 0"/>
+            </g>
+            <text x="618" y="352" text-anchor="middle" font-size="14" font-weight="bold" fill="#5c5546">地上有鞋印……</text>
+          </svg>
+        </div>
+
+        <div class="dialogue" id="dialogueBox"></div>
+
+        <div class="panel" id="mapPanel">
+          <h3>去邊度好？</h3>
+          <p class="sub">撳一個地點展開行動，每去一次用 1 格行動力。有「有料到」提示嘅地方，多數藏住關鍵線索。</p>
+          <div class="map-grid" id="mapGrid"></div>
+          <div class="toolbar">
+            <button class="btn chalk" id="btnUncle">打大哥大俾達叔</button>
+            <button class="btn" id="btnNotebook">查案筆記簿</button>
+            <button class="btn yellow hidden" id="btnFinal">去校長室指證真兇！</button>
+          </div>
+          <p class="pager-hint" id="pagerHint">傳呼機：達叔會不定期 send 訊息俾你……多數冇乜用，但有時幾頂癮。</p>
+        </div>
+      </section>
+
+      <!-- ============ 結局 ============ -->
+      <section id="endScreen" class="hidden"></section>
+
+      <p class="footer-note">向 90 年代港產校園喜劇致敬嘅同人小遊戲 · 人物與學校純屬虛構</p>
+    </div>
+
+    <!-- ============ Modal 容器 ============ -->
+    <div id="modalRoot"></div>
+    <div id="toast" role="status"></div>
+
+    <script>
+      "use strict";
+      /* ================= 狀態 ================= */
+      var S = null;
+      var CLUES = {
+        c1:{name:"線索一 · 泥鞋印", text:"教員室門外有一排新鮮泥鞋印，鞋碼約 42 號，鞋底有籃球鞋嘅波浪紋。犯人應該係喺落雨嗰晚嚟過。"},
+        c2:{name:"線索二 · 影印收據", text:"走廊佈告板底黐住張影印舖收據：案發前一日，有人影印咗 200 張 A4，仲要夜晚 9 點幾去攞貨。數量啱啱好夠印成班試卷。"},
+        c3:{name:"線索三 · 借書紀錄", text:"圖書館借書卡顯示：《鎖匠入門》喺案發前兩日俾人借走，借書人用嘅係教職員借書證，唔係學生證。"},
+        c4:{name:"線索四 · 燒過嘅紙角", text:"操場垃圾桶有張燒剩嘅紙角，未燒晒嗰部分印住一條數學方程式，同期末數學卷第一題一模一樣。犯人燒毀證據唔夠徹底。"},
+        c5:{name:"線索五 · 校工目擊", text:"夜班校工根叔話：案發嗰晚 11 點幾，見到一個好高嘅身影喺教員室出嚟，手上抱住一疊紙，仲一路行一路哼補習廣告歌。"},
+        c6:{name:"線索六 · 門鎖無撬痕", text:"教員室門鎖完全冇俾人撬過嘅痕跡，玻璃窗亦完好。犯人唔係用自己鎖匙開門，就係本身就有鎖匙嘅人。"}
+      };
+      var LOCS = [
+        {id:"classroom", name:"課室", desc:"4B 班 · 測驗、瞓覺、紙飛機", tag:"課室 · 4B 班"},
+        {id:"corridor", name:"走廊", desc:"佈告板、儲物櫃、嚴主任巡邏區", tag:"走廊 · 三樓"},
+        {id:"tuckshop", name:"小食部", desc:"魚蛋燒賣，同阿姐吹水最實際", tag:"小食部 · 地下"},
+        {id:"playground", name:"操場", desc:"打波、垃圾桶、大樹底下", tag:"操場"},
+        {id:"library", name:"圖書館", desc:"借書紀錄、自修室、靜到出聲都驚", tag:"圖書館 · 二樓"},
+        {id:"staffroom", name:"教員室門外", desc:"案發現場 · 高危！嚴主任出沒", tag:"教員室門外 · 高危"}
+      ];
+      var DAYNAMES = ["星期一","星期二","星期三","星期四"];
+      var PAGER = [
+        "達叔傳呼：『阿星，我喺茶水間恰咗陣，醒返喇。有咩需要先講。』",
+        "達叔傳呼：『今日小食部魚蛋唔錯。完。』……呢啲情報有咩用？",
+        "達叔傳呼：『嚴主任今日心情麻麻，見到佢行埋啲。』",
+        "達叔傳呼：『記得唔好喺課室掟紙飛機掟到校長，佢今日嚟巡堂。』",
+        "達叔傳呼：『我掃地嗰陣聽到啲老師講，試卷件事搞到好大鑊。』"
+      ];
+
+      function newGame(){
+        S = {
+          day:1, ap:4, exposure:0, funny:0, calls:3,
+          clues:{}, visits:{}, usedEvents:{}, quizDone:false,
+          bonusDayUsed:false, over:false, pagerIdx:0
+        };
+        LOCS.forEach(function(l){ S.visits[l.id]=0; });
+      }
+
+      /* ================= 工具 ================= */
+      function $(id){ return document.getElementById(id); }
+      function toast(msg){
+        var t=$("toast"); t.textContent=msg; t.classList.add("show");
+        clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove("show"); },2600);
+      }
+      function openModal(html, locked){
+        var x=locked?"":'<button class="modal-x" onclick="closeModal()" aria-label="關閉">×</button>';
+        $("modalRoot").innerHTML='<div class="overlay'+(locked?" center":"")+'"><div class="modal">'+x+html+'</div></div>';
+      }
+      function closeModal(){ $("modalRoot").innerHTML=""; }
+      function clueCount(){ return Object.keys(S.clues).length; }
+
+      function addExposure(n){
+        S.exposure=Math.max(0,Math.min(100,S.exposure+n));
+        if(S.exposure>=100 && !S.over){ S.over=true; setTimeout(function(){ ending("exposed"); },700); }
+      }
+      function addFunny(n){ S.funny=Math.max(0,S.funny+n); }
+
+      function renderHUD(){
+        $("hudDay").textContent="第 "+S.day+" 日 · "+DAYNAMES[S.day-1];
+        var pips="";
+        for(var i=0;i<4;i++){ pips+='<span class="pip'+(i<S.ap?"":" used")+'"></span>'; }
+        $("hudAp").innerHTML="行動力 "+pips;
+        $("hudClues").textContent=clueCount()+" / 6";
+        $("hudFunny").textContent=S.funny;
+        $("hudCalls").textContent=S.calls;
+        var bar=$("exposureBar");
+        bar.style.width=S.exposure+"%";
+        bar.className=S.exposure>=70?"hot":(S.exposure>=40?"warn":"");
+        $("exposurePct").textContent=S.exposure+"%";
+        $("btnFinal").classList.toggle("hidden", !(S.day>=3 && clueCount()>=4));
+        renderMap();
+      }
+      function renderMap(){
+        var g=$("mapGrid"); g.innerHTML="";
+        LOCS.forEach(function(l){
+          var b=document.createElement("button");
+          b.className="loc-btn";
+          var flag="";
+          if(l.id==="staffroom" && !S.clues.c1) flag="有料到：泥鞋印";
+          else if(l.id==="staffroom" && S.clues.c1 && !S.clues.c6) flag="有料到：查門鎖（要潛行）";
+          else if(l.id==="corridor" && !S.clues.c2) flag="有料到：佈告板";
+          else if(l.id==="corridor" && S.clues.c2 && !S.clues.c5) flag="有料到：搵根叔";
+          else if(l.id==="tuckshop" && !S.clues.c2) flag="阿姐好多料";
+          else if(l.id==="playground" && !S.clues.c4) flag="有料到：垃圾桶";
+          else if(l.id==="library" && !S.clues.c3) flag="有料到：借書紀錄";
+          b.innerHTML='<span class="loc-name">'+l.name+'</span><span class="loc-desc">'+l.desc+'</span><span class="loc-flag">'+flag+'</span>';
+          b.disabled = S.ap<=0 || S.over;
+          b.addEventListener("click", function(){ visitLoc(l.id); });
+          g.appendChild(b);
+        });
+      }
+      function setScene(locId){
+        LOCS.forEach(function(l){ $("scene-"+l.id).classList.toggle("hidden", l.id!==locId); });
+        var loc=LOCS.filter(function(l){return l.id===locId;})[0];
+        $("sceneTag").textContent=loc.tag;
+      }
+      function avatarClass(who){
+        if(who==="阿星") return "av-star";
+        if(who==="達叔") return "av-uncle";
+        if(who==="嚴主任") return "av-head";
+        if(who==="阿珍"||who==="小食部阿姐") return "av-girl";
+        if(who==="大飛") return "av-fly";
+        return "av-janitor";
+      }
+      function showDialogue(who, role, title, text){
+        $("dialogueBox").innerHTML=
+          '<div class="speaker"><span class="avatar '+avatarClass(who)+'">'+who.charAt(0)+'</span>'+
+          '<span><span class="who">'+who+'</span><br><span class="role">'+role+'</span></span></div>'+
+          (title?'<div class="event-title">'+title+'</div>':'')+
+          '<p class="event-text">'+text+'</p><div id="choiceZone"></div>';
+      }
+      function showResult(html, gains, bad){
+        var z=$("choiceZone");
+        var g="";
+        if(gains && gains.length){
+          g='<div class="gain-row">'+gains.map(function(x){
+            return '<span class="gain '+(x.cls||"")+'">'+x.t+'</span>';
+          }).join("")+'</div>';
+        }
+        z.innerHTML='<div class="result-box'+(bad?" bad":"")+'">'+html+'</div>'+g+
+          '<div class="choices"><button class="choice-btn" id="btnContinue"><span class="no">→</span><span>繼續行動<small>返去揀下一個地點</small></span></button></div>';
+        $("btnContinue").addEventListener("click", function(){
+          if(S.over) return;
+          if(S.ap<=0){ endOfDay(); } else { idleDialogue(); renderHUD(); }
+        });
+        renderHUD();
+      }
+      function idleDialogue(){
+        var msgs=[
+          ["阿星","臥底阿 Sir（扮緊中四生）","", "試卷失竊案未破，嚴主任又周圍巡。揀個地點繼續查啦 —— 時間唔等人，期末試就快到。"],
+          ["達叔","校工 · 你嘅拍檔","", "（扮掃地行過，細細聲）阿星，我喺附近兜緊。有咩風吹草動，我會傳呼你。你自己小心啲，唔好俾嚴主任捉到你周圍走。"],
+          ["阿星","臥底阿 Sir（扮緊中四生）","", "校服唔啱身、功課唔識做、仲要驚俾人識穿……做臥底學生，真係唔係咁易。深呼吸，繼續查案。"]
+        ];
+        var m=msgs[Math.floor(Math.random()*msgs.length)];
+        showDialogue(m[0],m[1],m[2],m[3]);
+        $("choiceZone").innerHTML='<p class="pager-hint">喺下面地圖揀地點行動。每去一個地點用 1 格行動力，用晒就放學返屋企瞓覺。</p>';
+      }
+      function maybePager(){
+        if(Math.random()<0.35){
+          toast(PAGER[S.pagerIdx % PAGER.length]); S.pagerIdx++;
+        }
+      }
+    </script>
+    <script>
+      "use strict";
+      /* ================= 擴充：地點（茶餐廳 / 旺角） ================= */
+      LOCS.push(
+        {id:"teashop", name:"茶餐廳", desc:"學校隔籬 · 同達叔密斟、聽街坊料", tag:"茶餐廳 · 學校隔籬"},
+        {id:"mongkok", name:"旺角街道", desc:"放學後先去得 · 賣卷集團出沒", tag:"旺角 · 放學後"}
+      );
+      var EXTRA_SCENES = {
+        teashop:
+          '<rect width="800" height="420" fill="#e6d3a3"/>' +
+          '<rect x="0" y="300" width="800" height="120" fill="#7a5c3e"/>' +
+          '<rect x="60" y="50" width="300" height="90" rx="8" fill="#2e5e4e"/>' +
+          '<text x="210" y="106" text-anchor="middle" font-size="30" font-weight="bold" fill="#fdf8e7" letter-spacing="6">金 華 茶 餐 廳</text>' +
+          '<rect x="420" y="46" width="320" height="120" fill="#fdf8e7" stroke="#5a4632" stroke-width="5"/>' +
+          '<text x="446" y="80" font-size="17" font-weight="bold" fill="#bc3a2a">今日精選</text>' +
+          '<text x="446" y="108" font-size="16" fill="#26221a">A餐 沙嗲牛肉麵 $22</text>' +
+          '<text x="446" y="134" font-size="16" fill="#26221a">西多士 $12 · 絲襪奶茶 $9</text>' +
+          '<text x="446" y="158" font-size="16" fill="#26221a">情報交換：免費</text>' +
+          '<ellipse cx="230" cy="330" rx="120" ry="20" fill="#5a4632"/>' +
+          '<rect x="150" y="262" width="160" height="66" rx="10" fill="#fdf8e7" stroke="#5a4632" stroke-width="4"/>' +
+          '<circle cx="196" cy="288" r="15" fill="#8a4b2a"/><circle cx="262" cy="288" r="15" fill="#f6e3bb" stroke="#5a4632" stroke-width="3"/>' +
+          '<text x="560" y="290" text-anchor="middle" font-size="19" font-weight="bold" fill="#5a4632">達叔指定卡位 · 窗邊</text>' +
+          '<rect x="470" y="300" width="180" height="14" rx="6" fill="#96603a"/>',
+        mongkok:
+          '<rect width="800" height="420" fill="#2c3550"/>' +
+          '<rect x="0" y="290" width="800" height="130" fill="#454a58"/>' +
+          '<g><rect x="30" y="90" width="130" height="200" fill="#5a4a6b"/><rect x="180" y="60" width="120" height="230" fill="#6b4a4a"/><rect x="560" y="70" width="110" height="220" fill="#4a5a6b"/><rect x="690" y="100" width="90" height="190" fill="#5c5a44"/></g>' +
+          '<g fill="#f0b41c" opacity=".9"><rect x="52" y="116" width="22" height="22"/><rect x="96" y="160" width="22" height="22"/><rect x="204" y="92" width="22" height="22"/><rect x="584" y="104" width="22" height="22"/><rect x="712" y="130" width="22" height="22"/></g>' +
+          '<rect x="330" y="86" width="150" height="46" rx="8" fill="#bc3a2a"/>' +
+          '<text x="405" y="117" text-anchor="middle" font-size="24" font-weight="bold" fill="#fff">影 印 快 靚 正</text>' +
+          '<rect x="322" y="150" width="166" height="34" rx="8" fill="#f0b41c"/>' +
+          '<text x="405" y="173" text-anchor="middle" font-size="17" font-weight="bold" fill="#26221a">遊戲機中心 · 波鞋街</text>' +
+          '<g fill="#e8e2d2"><circle cx="180" cy="330" r="13"/><rect x="168" y="342" width="24" height="40" rx="8"/><circle cx="640" cy="322" r="13"/><rect x="628" y="334" width="24" height="40" rx="8"/><circle cx="420" cy="345" r="13"/><rect x="408" y="357" width="24" height="36" rx="8"/></g>' +
+          '<text x="400" y="52" text-anchor="middle" font-size="19" fill="#cfd8ea">1994 · 旺角 · 入夜後先嚟呢度</text>'
+      };
+      function ensureExtraScene(id){
+        if(!EXTRA_SCENES[id] || document.getElementById("scene-"+id)) return;
+        var svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+        svg.setAttribute("id","scene-"+id); svg.setAttribute("viewBox","0 0 800 420");
+        svg.setAttribute("role","img"); svg.classList.add("hidden");
+        svg.innerHTML=EXTRA_SCENES[id];
+        document.querySelector(".scene-frame").appendChild(svg);
+      }
+      var _setScene = setScene;
+      setScene = function(locId){
+        ensureExtraScene(locId);
+        LOCS.forEach(function(l){
+          var el=document.getElementById("scene-"+l.id);
+          if(el) el.classList.toggle("hidden", l.id!==locId);
+        });
+        var loc=LOCS.filter(function(l){return l.id===locId;})[0];
+        if(loc) $("sceneTag").textContent=loc.tag;
+      };
+
+      /* ================= 擴充：HUD（人緣） ================= */
+      var _renderHUD = renderHUD;
+      renderHUD = function(){
+        _renderHUD();
+        var chip=$("hudRel");
+        if(!chip){
+          chip=document.createElement("span");
+          chip.className="stat-chip"; chip.id="hudRel";
+          document.querySelector(".hud-stats").appendChild(chip);
+        }
+        if(S && S.rel) chip.innerHTML="人緣 <b>"+(S.rel.jan+S.rel.miss+S.rel.uncle+S.rel.pop)+"</b>";
+        if(S && S.day>=3 && (clueCount()>=4 || (S.evidence && clueCount()>=3))) $("btnFinal").classList.remove("hidden");
+      };
+      var _renderMap = renderMap;
+      renderMap = function(){
+        _renderMap();
+        var flags={};
+        if(!S.clues.c2) flags.tuckshop="阿姐好多料";
+        if(!S.intel || !S.intel.snake) flags.teashop="達叔喺度等你";
+        else flags.teashop="達叔：有新料";
+        if(S.intel && S.intel.snake && !S.evidence) flags.mongkok="有料到：跟蹤交收";
+        var btns=$("mapGrid").children;
+        for(var i=0;i<btns.length && i<LOCS.length;i++){
+          var f=flags[LOCS[i].id];
+          if(f && !S.over && S.ap>0) btns[i].querySelector(".loc-flag").textContent=f;
+        }
+      };
+
+      /* ================= 小遊戲：潛行 / 追捕 一掣 ================= */
+      function launchTiming(opt){
+        var zoneLeft=52+Math.random()*26, zoneW=15+Math.random()*7;
+        openModal(
+          "<div class='no-select'><h3>"+opt.title+"</h3><p class='body-text'>"+opt.text+"</p>"+
+          "<div class='stealth-track' id='stTrack'><div class='stealth-zone' style='left:"+zoneLeft+"%;width:"+zoneW+"%'></div>"+
+          "<div class='stealth-marker' id='stMarker'></div></div>"+
+          "<div class='stealth-labels'><span>太早</span><span>綠區 = 啱啱好</span><span>太遲</span></div>"+
+          "<p class='st-hint'>點撳：指標入綠區嗰陣，撳下面個紅色大掣 —— 或者直接撳上面條軌任何位置都得。</p>"+
+          "<div class='actions st-actions'><button class='btn primary st-stop' id='stStop'>"+opt.btn+"</button></div></div>"
+        , true);
+        var marker=$("stMarker"), pos=0, dir=1, speed=opt.speed||1.15, raf=null, stopped=false;
+        function step(){
+          pos+=dir*speed;
+          if(pos>=97){pos=97;dir=-1;} if(pos<=0){pos=0;dir=1;}
+          marker.style.left=pos+"%";
+          raf=requestAnimationFrame(step);
+        }
+        raf=requestAnimationFrame(step);
+        function doStop(){
+          if(stopped) return; stopped=true; cancelAnimationFrame(raf);
+          var ok = pos>=zoneLeft-2 && pos<=zoneLeft+zoneW;
+          closeModal(); opt.onDone(ok);
+        }
+        $("stStop").addEventListener("click", doStop);
+        $("stTrack").addEventListener("click", doStop);
+      }
+      /* ================= 小遊戲：突擊測驗 ================= */
+      var QUIZ=[
+        {q:"第一題 · 水嘅化學式係咩？", opts:["H₂O","CO₂","O₂"], a:0, funnyOpt:1, funnyLine:"你揀咗 CO₂ —— Miss Ho 望住你，隔離位阿珍忍笑忍到震。"},
+        {q:"第二題 · 《岳陽樓記》係邊個寫嘅？", opts:["岳飛","范仲淹","蘇軾"], a:1, funnyOpt:0, funnyLine:"你答「岳飛」—— 全班靜咗一秒，然後爆笑。"},
+        {q:"第三題 · 9 × 8 = ？", opts:["78","81","72"], a:2, funnyOpt:0, funnyLine:"你答 78 —— 數學阿 Sir 搖搖頭：『個腦返咗嚟未？』"}
+      ];
+      function launchQuiz(done){
+        var idx=0, correct=0, funnyBonus=0;
+        function ask(){
+          var item=QUIZ[idx];
+          openModal("<h3>突擊測驗 · 第 "+(idx+1)+" / 3 題</h3><p class='body-text'>"+item.q+"</p>"+
+            item.opts.map(function(o,i){ return "<button class='btn quiz-opt' data-i='"+i+"'>"+o+"</button>"; }).join(""), true);
+          var btns=document.querySelectorAll(".quiz-opt");
+          for(var k=0;k<btns.length;k++){
+            btns[k].addEventListener("click", function(){
+              var i=parseInt(this.getAttribute("data-i"),10);
+              if(i===item.a) correct++;
+              else if(i===item.funnyOpt){ funnyBonus+=3; toast(item.funnyLine); }
+              idx++;
+              if(idx<QUIZ.length) ask(); else { closeModal(); done(correct, funnyBonus); }
+            });
+          }
+        }
+        ask();
+      }
+
+      /* ================= 事件系統 ================= */
+      function showEvent(who, role, title, text, choices){
+        showDialogue(who, role, title, text);
+        var z=$("choiceZone");
+        var html='<div class="choices">';
+        choices.forEach(function(c,i){
+          html+='<button class="choice-btn" data-i="'+i+'"><span class="no">'+(i+1)+'</span><span>'+c.t+(c.sub?'<small>'+c.sub+'</small>':'')+'</span></button>';
+        });
+        html+='</div>';
+        z.innerHTML=html;
+        var btns=z.querySelectorAll(".choice-btn");
+        for(var k=0;k<btns.length;k++){
+          btns[k].addEventListener("click", function(){
+            choices[parseInt(this.getAttribute("data-i"),10)].run();
+          });
+        }
+      }
+      function gainClue(id){
+        if(S.clues[id]) return null;
+        S.clues[id]=true;
+        return {t:"新線索："+CLUES[id].name, cls:"clue"};
+      }
+      function visitLoc(locId){
+        if(S.ap<=0 || S.over) return;
+        S.ap--; S.visits[locId]=(S.visits[locId]||0)+1;
+        setScene(locId);
+        renderHUD();
+        var v=S.visits[locId];
+        var H=HANDLERS[locId];
+        if(H) H(v); else genericEvent(locId);
+        maybePager();
+      }
+      function genericEvent(locId){
+        var pool=[
+          function(){
+            showEvent("阿星","臥底阿 Sir","","你喺度兜咗陣，暫時冇新發現。不過你留意到自己開始記得晒啲同學個名 —— 臥底做到咁投入，上司知唔知好？",
+            [{t:"記低今日觀察，繼續扮好學生", run:function(){
+              addFunny(2); showResult("你喺筆記簿寫低觀察，順手幫隔離位同學執返跌落地嘅筆。人緣，係臥底最好嘅掩護。",[{t:"笑點 +2",cls:"good"}]);
+            }}]);
+          },
+          function(){
+            showEvent("達叔","校工 · 你嘅拍檔","","達叔扮掃地經過，細細聲：「呢頭暫時冇料，不過嚴主任啱啱行咗去另一邊，你安全。」",
+            [{t:"多謝達叔，繼續行動", run:function(){
+              showResult("有達叔睇水，成個人定啲。",[]);
+            }}]);
+          }
+        ];
+        pool[Math.floor(Math.random()*pool.length)]();
+      }
+
+      var HANDLERS={
+      /* ---------- 課室 ---------- */
+      classroom:function(v){
+        if(v===1){
+          showEvent("Miss Ho","英文老師 · 和藹但眼利","第一堂 · 昏昏欲睡",
+            "昨晚你溫（查）書（案）溫到凌晨三點，而家 Miss Ho 喺黑板寫緊英文生字，你個頭開始一點一點……隔離位阿珍用手肘撞你：「喂，新嚟嘅，你唔好瞓到流口水呀。」",
+            [
+              {t:"死頂！用查案嗰套「監視目標」方法死盯黑板", sub:"警察意志力 vs 眼瞓", run:function(){
+                addFunny(4);
+                showResult("你用盯犯嘅眼神盯住黑板，盯到 Miss Ho 以為你特別好學，仲點名讚你專心。全班望住你，你唯有繼續扮落去。",[{t:"笑點 +4",cls:"good"},{t:"Miss Ho 好感 +1",cls:"good"}]);
+                S.rel.miss++;
+              }},
+              {t:"扮抄筆記，實際偷瞓 30 秒", sub:"潛行小考驗：唔好俾 Miss Ho 發現", run:function(){
+                launchTiming({title:"偷瞓潛行", text:"你將課本企直擋住塊面，等 Miss Ho 轉身寫黑板嗰一刻先好瞌埋眼！指標入綠區即撳。", btn:"瞌埋眼！", speed:1.3,
+                  onDone:function(ok){
+                    if(ok){ addFunny(5); showResult("完美！你瞓咗一個完美嘅 30 秒，醒返嚟精神晒，仲要冇人發現。阿珍喺隔離寫咗張紙仔：「高手。」",[{t:"笑點 +5",cls:"good"}]); }
+                    else { addExposure(12); addFunny(2); showResult("你瞌到成個頭「啪」一聲撞落枱面！全班爆笑，Miss Ho 行埋嚟：「新同學，琴晚去咗邊度玩呀？」你唯有傻笑蒙混過去。",[{t:"曝光 +12",cls:"bad"},{t:"笑點 +2",cls:"good"}], true); renderHUD(); }
+                  }});
+              }},
+              {t:"掟紙飛機俾窗外嘅達叔，傳遞暗號", sub:"90 年代最可靠通訊方式（誤）", run:function(){
+                addFunny(6); S.rel.uncle++;
+                showResult("紙飛機喺課室上空盤旋兩圈，完美降落……喺 Miss Ho 頭上。佢拎起紙飛機，打開 —— 好彩你寫嘅係英文生字表。Miss Ho：「邊個掟嘅？自己舉手。」達叔喺窗外扮除草，笑到耷低頭。你冇出聲，但全班都知係你。",[{t:"笑點 +6",cls:"good"},{t:"達叔默契 +1",cls:"good"}]);
+              }}
+            ]);
+        } else if(v===2 && !S.quizDone){
+          S.quizDone=true;
+          showEvent("嚴主任","訓導主任 · 殺氣騰騰","突擊測驗！",
+            "嚴主任突然推門入嚟：「唔使驚，例行突擊測驗啫，睇下你哋有冇溫書。」佢對眼好似雷達咁掃到你身上：「新同學，等我睇下你跟唔跟得上進度。」—— 你係精英警員，但你離開課室已經好多年喇……",
+            [{t:"硬着頭皮應戰（開始測驗）", run:function(){
+              launchQuiz(function(correct, funnyBonus){
+                addFunny(funnyBonus);
+                if(correct>=2){ S.rel.miss++; showResult("你答啱 "+correct+" / 3！嚴主任推一推眼鏡：「嗯，跟得上。」Miss Ho 鬆一口氣。精英警員嘅底子，果然仲喺度。",[{t:"Miss Ho 好感 +1",cls:"good"},{t:"笑點 +"+funnyBonus,cls:"good"}]); renderHUD(); }
+                else { addExposure(10); showResult("你只答啱 "+correct+" / 3……嚴主任皺眉：「轉校生，你之前間學校教啲咩㗎？」你唯有講琴晚溫書溫到瞓着嚟掩飾。身份未穿，但面子冇晒。",[{t:"曝光 +10",cls:"bad"},{t:"笑點 +"+funnyBonus,cls:"good"}], true); renderHUD(); }
+              });
+            }}]);
+        } else if(v===3){
+          showEvent("阿珍","同班同學 · 班長","借功課風波",
+            "阿珍細細聲：「阿星，我琴晚掛住睇電視，功課未做……可唔可以借你嗰份嚟參考下？」佢對眼水汪汪咁望住你。查案守則：同線人建立關係，先會有料返嚟。",
+            [
+              {t:"借俾佢，順便探口風", sub:"關係線：阿珍", run:function(){
+                S.rel.jan+=2; S.intel.jan=true;
+                showResult("阿珍一邊抄一邊爆料：「同你講呀，嗰個補習天王高佬文，成日夜晚返學校影印室，鬼鬼祟祟。啲人話佢啲試卷貼士好準，準到好似睇過份卷咁……」—— 呢句說話，你記低咗。",[{t:"阿珍好感 +2",cls:"good"},{t:"情報：高佬文夜晚返校",cls:"clue"}]); renderHUD();
+              }},
+              {t:"唔借，但坐低教佢做", sub:"用審犯嘅耐性教功課", run:function(){
+                S.rel.jan++; addFunny(3);
+                showResult("你用審疑犯嗰種抽絲剝繭嘅方法教佢做英文填充題，阿珍聽到眼都大埋：「你教書叻過 Miss Ho 喎！」你心諗：查案同教書，原來都係要對方自己講出答案。",[{t:"笑點 +3",cls:"good"},{t:"阿珍好感 +1",cls:"good"}]); renderHUD();
+              }},
+              {t:"扮唔識，費事惹麻煩", run:function(){
+                addExposure(-5);
+                showResult("你耍手擰頭話自己都未做。阿珍失望咁行開。你保住低調，但心入面有少少唔舒服 —— 幾時開始，你會在意同學點睇你？",[{t:"曝光 -5",cls:"good"}]); renderHUD();
+              }}
+            ]);
+        } else genericEvent("classroom");
+      },
+      /* ---------- 走廊 ---------- */
+      corridor:function(v){
+        if(v===1 && !S.clues.c2){
+          showEvent("阿星","臥底阿 Sir","佈告板下嘅發現",
+            "小息時間，走廊水洩不通。你行過佈告板，腳下「啪」一聲踩到張紙 —— 係一張影印舖收據，俾人踩到皺晒，黐咗喺佈告板底邊。就嚟上堂，嚴主任又喺走廊尾出現……",
+            [
+              {t:"即刻蹲低執起收据，扮綁鞋帶", sub:"快手快腳，冒少少險", run:function(){
+                var g=gainClue("c2"); addFunny(2);
+                showResult("你用綁鞋帶做掩護，秒速將收據收入銀包。收據上面寫住：案發前一日，影印 200 張 A4，夜晚 9 點 47 分攞貨。200 張 —— 啱啱好係成班試卷嘅數量。",[g,{t:"笑點 +2",cls:"good"}].filter(Boolean)); renderHUD();
+              }},
+              {t:"唔執，企定定記低收據內容先", sub:"安全，但要記性好", run:function(){
+                var g=gainClue("c2");
+                showResult("你扮睇佈告板，將收據上嘅日子、數量、時間逐樣記入腦。精英警員嘅記憶訓練，終於唔係用嚟記犯人車牌。",[g].filter(Boolean)); renderHUD();
+              }}
+            ]);
+        } else if(v===2 && !S.clues.c5){
+          showEvent("根叔","夜班校工 · 夜晚咩都見過","校工根叔",
+            "根叔推住垃圾車經過，成身煙味加蚊怕水味。佢喺學校做咗廿年，夜晚有咩風吹草動，佢都知。你點樣開口，先問到案發嗰晚嘅事？",
+            [
+              {t:"請佢去小食部飲杯檸檬茶，慢慢傾", sub:"花 $4，買情報", run:function(){
+                var g=gainClue("c5"); addFunny(3);
+                showResult("兩杯檸檬茶落肚，根叔打開話匣子：「嗰晚呀？我 11 點幾巡樓，見到個好高嘅人喺教員室出嚟，抱住一疊紙，仲一路哼住嗰首補習社廣告歌……我以為係鬼，嚇到我即刻走。」高、補習廣告歌 —— 你記低咗。",[g,{t:"笑點 +3",cls:"good"}].filter(Boolean)); renderHUD();
+              }},
+              {t:"直接問：嗰晚有冇見到可疑人？", sub:"差人式單刀直入", run:function(){
+                addExposure(8); var g=gainClue("c5");
+                showResult("根叔俾你問到呆一呆：「細路，你問嘢嘅語氣，咁似差人嘅？」你即刻扮天真：「電視學嘅！」根叔笑住照答：嗰晚見到個高個子抱住一疊紙，哼住補習廣告歌離開。",[g,{t:"曝光 +8",cls:"bad"}].filter(Boolean)); renderHUD();
+              }}
+            ]);
+        } else if(v===3){
+          showEvent("嚴主任","訓導主任 · 殺氣騰騰","走廊突襲檢查",
+            "「企定！」嚴主任突然喺轉角位殺出，手上拎住一疊充公嘅紙飛機：「邊個啱啱喺走廊跑？仲有，邊個嘅袋入面有唔應該有嘅嘢？」佢嘅目光，正正落喺你身上 —— 你袋入面，有部大哥大。",
+            [{t:"潛行應對：扮乖學生企定定", sub:"等主任行近嗰刻，側身讓路兼立正", run:function(){
+              launchTiming({title:"訓導主任面前嘅演技", text:"嚴主任一步步行近。等佢行到綠區嗰個位，先好不慌不忙咁立正講「早晨主任」—— 太早太遲都會俾佢睇穿你緊張。", btn:"「早晨，嚴主任！」", speed:1.45,
+                onDone:function(ok){
+                  if(ok){ addFunny(6); showResult("你企到筆直，聲線沉穩：「早晨，嚴主任。」嚴主任打量你兩秒，竟然點點頭：「新同學幾有禮貌。其他人學下啦。」—— 你用對付黑社會大佬嘅定力，過咗訓導主任呢關。",[{t:"笑點 +6",cls:"good"}]); }
+                  else { addExposure(18); showResult("你緊張到同手同腳，仲差啲敬咗個警察禮！嚴主任眯起眼：「你……好面善喎。」你即刻咳兩聲扮病，先至過到骨。",[{t:"曝光 +18",cls:"bad"}], true); renderHUD(); }
+                }});
+            }}]);
+        } else genericEvent("corridor");
+      },
+      /* ---------- 小食部 ---------- */
+      tuckshop:function(v){
+        if(v===1){
+          showEvent("小食部阿姐","小食部阿姐 · 全校情報站","阿姐爆料",
+            "阿姐一邊淥魚蛋一邊同你吹水：「新嚟嘅？我記得晒全校啲樣㗎。你知唔知，考試前嗰排，有個男人成日嚟買影印用嘅白紙，一買就買幾包，仲問我借過推車仔添。」",
+            [
+              {t:"買多串燒賣，認真聽落去", sub:"情報係要俾錢買嘅", run:function(){
+                var gains=[]; var g=gainClue("c2"); if(g) gains.push(g);
+                S.intel.kenPaper=true; addFunny(2); gains.push({t:"笑點 +2",cls:"good"});
+                showResult("阿姐壓低聲線：「嗰個男人呀，高高瘦瘦，戴金絲眼鏡，啲學生叫佢做高佬文，補習社嗰個囉。佢買咁多紙做咩？補習社唔係有影印機嘅咩？」—— 又係高佬文。",gains); renderHUD();
+              }},
+              {t:"扮八卦：「咁得意？仲有冇其他怪人？」", run:function(){
+                addFunny(4);
+                showResult("阿姐講到眉飛色舞，由邊個老師拖邊個老師手，講到校長個假髮係邊度買。你聽咗十分鐘，九分半鐘都冇用，但個人緣分，賺晒。",[{t:"笑點 +4",cls:"good"}]);
+              }}
+            ]);
+        } else if(v===2){
+          showEvent("大飛","同班同學 · 波牛兼飛仔","大飛請你食魚蛋",
+            "大飛一手搭住你膊頭：「新嚟嘅，嗰日測驗你好似好淡定喎，請你食串魚蛋啦。」佢行路一拐一拐 —— 你留意到，佢右腳包住繃帶。",
+            [
+              {t:"問佢隻腳點整親", sub:"查案觸覺：佢鞋碼都係 42……", run:function(){
+                S.intel.dafei=true; addFunny(2);
+                showResult("大飛苦笑：「咪就係試卷唔見嗰晚囉，我喺操場打夜波，扭親腳入咗醫務室，校工同護士都可以作證，成晚冇離開過。」—— 佢有完美不在場證據。鞋印嗰條線，唔係佢。",[{t:"情報：大飛有不在場證據",cls:"clue"},{t:"笑點 +2",cls:"good"}]); renderHUD();
+              }},
+              {t:"唔問，專心食魚蛋交朋友", run:function(){
+                S.rel.pop++; addFunny(4);
+                showResult("你同大飛企喺小食部，一人一串魚蛋，傾邊隊波勁。嗰一刻，你唔記得自己係嚟查案嘅。",[{t:"笑點 +4",cls:"good"},{t:"人氣 +1",cls:"good"}]); renderHUD();
+              }}
+            ]);
+        } else genericEvent("tuckshop");
+      },
+      /* ---------- 操場 ---------- */
+      playground:function(v){
+        if(v===1 && !S.clues.c4){
+          showEvent("阿星","臥底阿 Sir","操場垃圾桶",
+            "體育堂自由活動。你留意到操場角落個垃圾桶，桶邊有啲燒燶嘅痕跡 —— 案發之後嗰朝，邊個會喺操場燒嘢？但成班同學喺附近打波，點先可以摷垃圾桶而唔俾人覺得你變態？",
+            [
+              {t:"扮執波，順手摷一摷", sub:"等個波碌到垃圾桶邊嗰刻出手", run:function(){
+                launchTiming({title:"扮執波摷垃圾", text:"籃球慢慢碌向垃圾桶。等佢碌到綠區嗰個位，你先好自然咁行過去執 —— 太刻意會俾人圍觀。", btn:"執波！", speed:1.25,
+                  onDone:function(ok){
+                    if(ok){ var g=gainClue("c4"); showResult("你喺桶底摷到一張燒剩嘅紙角！未燒晒嗰忽，印住一條數學方程式 —— 同期末數學卷第一題，一模一樣。犯人喺度燒毀證據，但燒得唔夠徹底。",[g].filter(Boolean)); renderHUD(); }
+                    else { addExposure(10); addFunny(3); showResult("你摷垃圾桶摷到太忘形，成班同學望住你。大飛行埋嚟：「兄弟，你係咪輸波輸到要食垃圾？」你唯有扮肚餓。咩都冇摷到。",[{t:"曝光 +10",cls:"bad"},{t:"笑點 +3",cls:"good"}], true); renderHUD(); }
+                  }});
+              }},
+              {t:"唔摷，記低位置，夜晚先算", sub:"安全至上", run:function(){
+                showResult("你記低垃圾桶嘅位置，打算遲啲冇人先嚟。點知你再諗起 —— 夜晚學校鎖門，你邊有機會入嚟？都係要靠日頭做嘢。下次啦。",[]);
+              }}
+            ]);
+        } else if(v===2){
+          showEvent("大飛","同班同學 · 波牛兼飛仔","班際籃球選拔",
+            "體育老師吹雞：「班際比賽選拔，而家鬥牛，贏嘅入選！」大飛指住你：「新嚟嘅，你成日坐到直一直咁，係咪練過？」全班起哄。精英警員嘅身手，係時候……扮返個中學生？",
+            [{t:"落場！但要收起七成實力", sub:"動作一掣：喺綠區起跳封阻", run:function(){
+              launchTiming({title:"鬥牛封阻", text:"對方起跳射波！等佢升到最高點（綠區）先好跳起封阻 —— 跳得太勁會俾人懷疑你受過訓練，太慢又會輸波。", btn:"起跳封阻！", speed:1.5,
+                onDone:function(ok){
+                  if(ok){ S.rel.pop+=2; addFunny(6); showResult("你一個乾淨俐落嘅封阻，全場嘩然！你即刻扮喘氣扮到出汗，話自己「好彩咋」。大飛攬住你：「你入選喇兄弟！」—— 臥底臥到入埋校隊，咩玩法？",[{t:"笑點 +6",cls:"good"},{t:"人氣 +2",cls:"good"}]); renderHUD(); }
+                  else { addFunny(4); showResult("你驚俾人識穿，收力收得太盡，俾人喺你頭頂射入。成班笑你「高大衰」。你笑笑口 —— 做臥底，輸波都係任務嘅一部分（呃自己）。",[{t:"笑點 +4",cls:"good"}]); }
+                }});
+            }}]);
+        } else genericEvent("playground");
+      },
+      /* ---------- 圖書館 ---------- */
+      library:function(v){
+        if(v===1 && !S.clues.c3){
+          showEvent("阿星","臥底阿 Sir","借書紀錄櫃",
+            "圖書館靜到針跌落地都聽到。借書紀錄櫃就喺管理員枱隔籬 —— 管理員婆婆戴住老花眼鏡打瞌睡。你想查邊個借過啲「特別」嘅書。",
+            [
+              {t:"趁婆婆瞇埋眼，潛行查櫃", sub:"潛行一掣：腳步聲唔好嘈醒佢", run:function(){
+                launchTiming({title:"圖書館潛行", text:"婆婆嘅頭一點一點。你要喺佢點頭落嚟（綠區）嗰一刻先好行前一步，逐格逐格嚟。", btn:"行前一步", speed:1.2,
+                  onDone:function(ok){
+                    if(ok){ var g=gainClue("c3"); showResult("你無聲無息去到櫃邊，抽出紀錄卡：《鎖匠入門》，案發前兩日借出，借書證 —— 係教職員證，唔係學生證！犯人隨時本身就喺學校做嘢。",[g].filter(Boolean)); renderHUD(); }
+                    else { addExposure(12); showResult("你行到一半，婆婆突然擘大眼：「同學，咩事？」你即刻拎起本《唐詩三百首》扮搵書。紀錄櫃，今日查唔到喇。",[{t:"曝光 +12",cls:"bad"}], true); renderHUD(); }
+                  }});
+              }},
+              {t:"正正經經問婆婆借紀錄嚟睇", sub:"扮做讀書會功課", run:function(){
+                var g=gainClue("c3"); addFunny(2);
+                showResult("你話要做「圖書館使用情況」嘅功課，婆婆竟然好受落，成個櫃俾你慢慢睇。你查到：《鎖匠入門》，案發前兩日借出，用嘅係教職員借書證。做功課，真係萬能藉口。",[g,{t:"笑點 +2",cls:"good"}].filter(Boolean)); renderHUD();
+              }}
+            ]);
+        } else if(v===2){
+          showEvent("Miss Ho","英文老師 · 和藹但眼利","圖書館補底",
+            "Miss Ho 喺圖書館角落幫同學補英文，見到你就招手：「阿星，你嗰日測驗幾好喎，嚟，我同你講下點樣再進步。」佢完全當你係真學生。查案嘅人，最怕就係俾人真心對待。",
+            [
+              {t:"坐低補課，順便傾下學校嘅事", sub:"關係線：Miss Ho", run:function(){
+                S.rel.miss+=2; S.intel.exam=true; addFunny(2);
+                showResult("補完課，Miss Ho 隨口講：「今次份試卷呀，係補習社嗰個高佬文幫手校對嘅，佢成日出入教員室，啲老師都慣咗。」—— 校對試卷、有得出入教員室。高佬文呢個名，第三次出現喇。",[{t:"Miss Ho 好感 +2",cls:"good"},{t:"情報：高佬文校對試卷",cls:"clue"},{t:"笑點 +2",cls:"good"}]); renderHUD();
+              }},
+              {t:"藉口走先，保持距離", sub:"臥底守則：唔好投入感情", run:function(){
+                addExposure(-5);
+                showResult("你講咗句「唔好意思約咗人」就走咗。Miss Ho 有啲失望。你行出圖書館，心入面重複臥底守則第三條：唔好同目標人物建立真感情。……但你講到有啲心虛。",[{t:"曝光 -5",cls:"good"}]); renderHUD();
+              }}
+            ]);
+        } else genericEvent("library");
+      },
+      /* ---------- 教員室 ---------- */
+      staffroom:function(v){
+        if(!S.clues.c1){
+          showEvent("阿星","臥底阿 Sir · 案發現場","教員室門外 · 泥鞋印",
+            "你趁小息人多，扮搵老師行去教員室。門外走廊，雨水漬未乾透 —— 你蹲低一睇：有一排好新嘅泥鞋印，由教員室門口一路伸去後樓梯，鞋底係籃球鞋嘅波浪紋。",
+            [
+              {t:"用功課簿拓印鞋印大細", sub:"差人辦案手法，扮做美術功課", run:function(){
+                var g=gainClue("c1"); addFunny(3);
+                showResult("你用鉛筆喺功課簿上拓低鞋印：鞋碼約 42 號。隔離班個同學行過：「你美術功課做鞋印咁得意嘅？」你笑住點頭 —— 查案，有時要靠扮蠢嚟掩護。",[g,{t:"笑點 +3",cls:"good"}].filter(Boolean)); renderHUD();
+              }},
+              {t:"目測記低就算，唔好停留太耐", run:function(){
+                var g=gainClue("c1");
+                showResult("你用眼掃一次：42 號左右，籃球鞋波浪紋，落雨嗰晚留低。記低，閃人，乾淨俐落。",[g].filter(Boolean)); renderHUD();
+              }}
+            ]);
+        } else if(!S.clues.c6){
+          showEvent("阿星","臥底阿 Sir · 案發現場","檢查門鎖",
+            "你想睇清楚教員室個門鎖有冇俾人撬過 —— 但要行到好埋先睇到。嚴主任啱啱先巡完呢層，隨時返轉頭。",
+            [{t:"潛行埋門口查鎖", sub:"潛行一掣：主任腳步聲遠先好埋去", run:function(){
+              launchTiming({title:"查門鎖潛行", text:"走廊尾傳嚟嚴主任嘅腳步聲。你要等腳步聲去到最遠（綠區）嗰一刻，先好閃埋門口睇鎖。", btn:"閃埋去！", speed:1.4,
+                onDone:function(ok){
+                  if(ok){ var g=gainClue("c6"); showResult("你閃到門邊，用電筒（文具盒嗰支筆型電筒）一照：鎖孔光滑，一啲撬痕都冇，門框完好。犯人唔係爆門入嚟 —— 佢係用鎖匙，或者，佢本身就有鎖匙開門。",[g].filter(Boolean)); renderHUD(); }
+                  else { addExposure(20); showResult("你啱啱蹲低，嚴主任就喺你身後出現：「同學，你喺教員室門口做咩？」你即刻拎出功課簿：「我想問老師功課！」佢望咗你好耐，先至放你走。好險。",[{t:"曝光 +20",cls:"bad"}], true); renderHUD(); }
+                }});
+            }}]);
+        } else genericEvent("staffroom");
+      },
+      /* ---------- 茶餐廳 ---------- */
+      teashop:function(v){
+        if(v===1){
+          showEvent("達叔","拍檔 · 扮校工，實際係你上司安排嘅接應人","茶餐廳密斟",
+            "放學後，金華茶餐廳窗邊卡位。達叔面前有杯凍檸茶同碟西多士，佢壓低聲線：「阿星，查成點？上頭催得緊，話個賣卷集團唔止搞一間學校。」你隔籬枱，坐住個戴金絲眼鏡嘅高瘦男人，啱啱行入嚟。",
+            [
+              {t:"細聲報告進度，交換情報", sub:"關係線：達叔", run:function(){
+                S.rel.uncle+=2;
+                var hintLoc = !S.clues.c1 ? "教員室門外" : (!S.clues.c4 ? "操場垃圾桶" : (!S.clues.c3 ? "圖書館" : "走廊同小食部"));
+                showResult("達叔聽完點點頭：「做得唔錯。提你一句 —— "+hintLoc+"嗰邊，你應該再去睇真啲。」講完佢推碟西多士俾你：「食啦，後生仔，查案都要食飯。」嗰一刻，你覺得達叔都唔係咁唔可靠。",[{t:"達叔默契 +2",cls:"good"},{t:"提示："+hintLoc,cls:"clue"}]); renderHUD();
+              }},
+              {t:"留意隔籬枱個金絲眼鏡男人", sub:"嗰個，咪就係高佬文？", run:function(){
+                S.intel.snake=true; addFunny(3);
+                showResult("你用眼角餘光監視：金絲眼鏡男人同一個紋身後生仔交收咗個公文袋，後生仔仲講咗句「旺角嗰邊，老地方」。達叔喺枱底踢你一腳，細細聲：「嗰條友叫四眼蛇，賣卷集團嘅中間人。跟到佢，就跟到成條線。」—— 旺角，老地方。你記低咗。",[{t:"情報：四眼蛇喺旺角交收",cls:"clue"},{t:"笑點 +3",cls:"good"}]); renderHUD();
+              }}
+            ]);
+        } else if(v===2 && S.intel.snake && !S.evidence){
+          showEvent("達叔","拍檔","茶餐廳 · 跟蹤部署",
+            "達叔將張旺角地圖攤喺枱面，上面用原子筆圈住「影印快靚正」：「四眼蛇今晚會喺嗰頭交收。你放學後去旺角跟蹤佢，影低證據。我留喺學校幫你睇水 —— 有咩事，大哥大聯絡。」",
+            [{t:"好，今晚旺角見（去旺角地點展開）", run:function(){
+              showResult("你同達叔碰一碰杯凍檸茶，好似飲咗杯出征酒咁。今晚，旺角街道地點將會出現「跟蹤交收」行動。",[{t:"提示：去「旺角街道」",cls:"clue"}]);
+            }}]);
+        } else genericEvent("teashop");
+      },
+      /* ---------- 旺角 ---------- */
+      mongkok:function(v){
+        if(S.intel && S.intel.snake && !S.evidence){
+          showEvent("阿星","臥底阿 Sir · 夜探旺角","跟蹤四眼蛇",
+            "入夜，旺角霓虹燈啱啱著起。你企喺波鞋街騎樓底，見到四眼蛇拎住個公文袋行入「影印快靚正」，隔一陣，高佬文竟然都出現 —— 佢哋喺舖頭門口交收，正正係你影相嘅機會！",
+            [{t:"舉起傻瓜機，喺綠區嗰刻撳掣", sub:"動作一掣：閃光燈唔好早唔好遲", run:function(){
+              launchTiming({title:"影低交收證據", text:"四眼蛇將公文袋遞俾高佬文。等兩隻手同時掂住個袋（綠區）嗰一刻先好撳掣 —— 嗰張相，先係鐵證。", btn:"撳掣影相！", speed:1.55,
+                onDone:function(ok){
+                  if(ok){ S.evidence=true; addFunny(4); showResult("「咔嚓！」閃光燈喺夜色中閃一閃 —— 相入面，四眼蛇同高佬文交收公文袋，清清楚楚。你即刻扮睇波鞋轉身走人。有咗呢張相，就算線索差一兩條，你都有底氣去指證！",[{t:"關鍵證據：交收相片",cls:"clue"},{t:"笑點 +4",cls:"good"}]); renderHUD(); }
+                  else { addExposure(15); addFunny(2); showResult("你撳遲咗，閃光燈着嗰陣兩個人已經分開，四眼蛇仲望咗過嚟！你即刻扮影霓虹燈影上天，哼住歌行開。證據冇影到，仲差啲穿煲。",[{t:"曝光 +15",cls:"bad"},{t:"笑點 +2",cls:"good"}], true); renderHUD(); }
+                }});
+            }}]);
+        } else if(v===1 && !(S.intel && S.intel.snake)){
+          showEvent("阿星","臥底阿 Sir","旺角巡邏",
+            "你放學後嚟到旺角兜圈，波鞋街、遊戲機中心、影印舖一間接一間，暫時未有目標人物出現。有啲情報，要喺茶餐廳嗰邊先打聽到。",
+            [{t:"買返串咖喱魚蛋，邊食邊觀察", run:function(){
+              addFunny(3);
+              showResult("你企喺街邊食魚蛋，留意到呢頭影印舖特別多，間間都話「通宵營業」。賣卷集團喺呢區活動，應該唔會錯。下次嚟，要有目標先嚟。",[{t:"笑點 +3",cls:"good"},{t:"提示：先去茶餐廳打聽",cls:"clue"}]);
+            }}]);
+        } else genericEvent("mongkok");
+      }
+      };
+
+      /* ================= 達叔大哥大 ================= */
+      $("btnUncle").addEventListener("click", function(){
+        if(S.calls<=0){
+          openModal("<h3>大哥大冇電</h3><p class='body-text'>達叔嗰邊傳嚟「嘟——」一聲就斷咗線。佢部大哥大又冇叉電喇。冇辦法，自己諗辦法啦。</p><div class='actions'><button class='btn' onclick='closeModal()'>收線</button></div>");
+          return;
+        }
+        S.calls--; S.rel.uncle++;
+        var hint;
+        if(!S.clues.c1) hint="教員室門外地下，有排好新嘅泥鞋印，你去睇下。";
+        else if(!S.clues.c6) hint="教員室個門鎖，你要埋去睇真啲 —— 不過小心嚴主任。";
+        else if(!S.clues.c3) hint="圖書館借書紀錄櫃，可能有料。管理員婆婆晏晝會打瞌睡。";
+        else if(!S.clues.c4) hint="操場個垃圾桶，桶邊有燒燶痕，去摷下啦，唔好怕污糟。";
+        else if(!S.clues.c2) hint="走廊佈告板底，同埋小食部阿姐，兩邊都有料。";
+        else if(!S.clues.c5) hint="夜班校工根叔，案發嗰晚佢當值，請佢飲杯檸茶啦。";
+        else hint="線索齊晒喇！去校長室，點出真兇！";
+        addExposure(-10);
+        openModal("<h3>大哥大 · 達叔來電</h3><p class='body-text'>「喂，阿星？係我呀。嗱，我扮家長打電話嚟學校，幫你引開咗嚴主任一陣，你嗰邊冇咁揚眼喇（曝光 -10）。\n\n仲有，聽我講："+hint+"」\n\n達叔把聲沙沙哋，但句句都係重點。呢個拍檔，恰眼瞓還恰眼瞓，關鍵時刻未甩過轆。</p><div class='actions'><button class='btn primary' onclick='closeModal()'>收到，多謝達叔</button></div>");
+        renderHUD();
+      });
+
+      /* ================= 筆記簿 ================= */
+      $("btnNotebook").addEventListener("click", function(){
+        var html="<h3>查案筆記簿</h3><p class='body-text'>三條線，一本簿記晒：</p><div class='clue-list'>";
+        Object.keys(CLUES).forEach(function(id){
+          if(S.clues[id]) html+="<div class='clue-item'><span class='ct'>"+CLUES[id].name+"</span>"+CLUES[id].text+"</div>";
+          else html+="<div class='clue-item locked'><span class='ct'>？？？</span>未搵到嘅線索 —— 去唔同地點搜下。</div>";
+        });
+        html+="</div><h3 style='margin-top:18px'>人物情報</h3><div class='clue-list'>";
+        var intel=[];
+        if(S.intel.jan) intel.push("阿珍話：高佬文成日夜晚返學校影印室，佢啲試卷貼士準得可疑。");
+        if(S.intel.kenPaper) intel.push("小食部阿姐話：高佬文成日大量買影印白紙。");
+        if(S.intel.dafei) intel.push("大飛：案發嗰晚扭親腳，成晚喺醫務室，有不在場證據。");
+        if(S.intel.exam) intel.push("Miss Ho 話：今次試卷由高佬文幫手校對，佢經常出入教員室。");
+        if(S.intel.snake) intel.push("四眼蛇：賣卷集團中間人，同高佬文喺旺角「影印快靚正」交收。");
+        if(S.evidence) intel.push("鐵證：你影低咗四眼蛇同高佬文交收公文袋嘅相。");
+        if(S.intel.forensic) intel.push("鑑證比對：教員室門外嘅 42 號波浪紋鞋印，同門柄指紋，同高佬文完全吻合 —— 大飛（直紋鞋底）同黃小明（39 號）已經排除。呢條友，賴唔甩。");
+        if(S.intel.noteHint) intel.push("傳紙仔換返嚟嘅情報：大飛話案發嗰晚佢喺醫務室，迷迷糊糊聽到走廊有人哼補習廣告歌 —— 同根叔嘅講法對得上。");
+        if(S.intel.relNet) intel.push("人緣情報網：同學幫你放風，嚴主任巡樓時間表你已經摸清；高佬文黃昏常去旺角影印舖，呢條線值得跟。");
+        if(!intel.length) intel.push("暫時未有。去小食部、茶餐廳同圖書館同人傾多啲偈。");
+        intel.forEach(function(t){ html+="<div class='clue-item'>"+t+"</div>"; });
+        html+="</div><p class='body-text' style='margin-top:14px'>人緣 —— 阿珍 "+S.rel.jan+" · Miss Ho "+S.rel.miss+" · 達叔 "+S.rel.uncle+" · 同學人氣 "+S.rel.pop+"</p>";
+        html+="<div class='actions'><button class='btn' onclick='closeModal()'>合埋筆記簿</button></div>";
+        openModal(html);
+      });
+
+      /* ================= 放學 / 過日 ================= */
+      var NIGHT_LINES=[
+        "夜晚，達叔打嚟：「第一日辛苦喇。記唔記得啲同學點叫你？」你呆咗一呆 —— 你記得晒。你開始驚，自己會唔會太投入。",
+        "夜晚，你喺屋企做緊……功課。係真功課。你望住自己寫到一半嘅英文作文，苦笑：臥底做到要交功課，全警隊得你一個。",
+        "夜晚，傳呼機響：阿珍 send 嚟：「聽日小息一齊去小食部！」你望住訊息笑咗。查案嘅人，幾時開始有「聽日一齊去小食部」嘅朋友㗎？"
+      ];
+      function endOfDay(){
+        if(S.day>=3 && canFinal()){ openFinalIntro(); return; }
+        if(S.day>=4){ ending("toolate"); return; }
+        if(S.day===3 && clueCount()<4 && !S.bonusDayUsed){
+          S.bonusDayUsed=true; S.day=4; S.ap=4;
+          openModal("<h3>達叔幫你爭取多一日</h3><p class='body-text'>三日過去，你嘅線索仲差少少。達叔喺茶餐廳拍枱：「我同上頭講到口水乾，先爭取到<b>最後一日</b>咋！集團聽日就會轉移陣地，冇下次㗎喇。」\n\n聽朝返學，把握最後機會。</p><div class='actions'><button class='btn primary' id='btnNextDay'>第 4 日 · 最後機會</button></div>");
+          $("btnNextDay").addEventListener("click", function(){ closeModal(); renderHUD(); idleDialogue(); toast("最後一日：集齊 4 條線索，或者影低交收證據！"); });
+          return;
+        }
+        var finishedDay=S.day;
+        S.day++; S.ap=4;
+        openModal("<h3>放學 · 第 "+finishedDay+" 日完結</h3><p class='body-text'>線索："+clueCount()+" / 6 · 笑點："+S.funny+" · 曝光："+S.exposure+"%\n\n"+NIGHT_LINES[Math.min(finishedDay-1, NIGHT_LINES.length-1)]+"</p><div class='actions'><button class='btn primary' id='btnNextDay2'>瞓醒，返第 "+S.day+" 日學</button></div>");
+        $("btnNextDay2").addEventListener("click", function(){ closeModal(); renderHUD(); idleDialogue(); });
+        renderHUD();
+      }
+
+      /* ================= 最終指證 ================= */
+      $("btnFinal").addEventListener("click", openFinalIntro);
+      function canFinal(){ return clueCount()>=4 || (S.evidence && clueCount()>=3); }
+      function openFinalIntro(){
+        if(!canFinal()){
+          openModal("<h3>校長室門口</h3><p class='body-text'>你企喺校長室門口，手入面嘅證據仲未夠：而家得 "+clueCount()+" 條線索。冇十足把握就指證，唔單止捉錯人，仲會打草驚蛇。\n\n（需要：4 條線索，或者 3 條線索 + 旺角交收相片鐵證。）</p><div class='actions'><button class='btn' onclick='closeModal()'>返去繼續查</button></div>");
+          if(S.ap<=0 && S.day>=4){ ending("toolate"); }
+          return;
+        }
+        S.ap=0; renderHUD();
+        openModal("<h3>校長室 · 最後指證</h3><p class='body-text'>校長、嚴主任、Miss Ho 同三位嫌疑人齊集校長室。達叔扮校工企喺門口，向你微微點頭。\n\n你深呼吸一口氣 —— 呢一刻，你唔再係學生。你要逐條證據講出嚟，點出真正偷試卷、勾結賣卷集團嘅內鬼。</p><div class='actions'><button class='btn primary' id='btnDeduce'>開始推理</button></div>");
+        $("btnDeduce").addEventListener("click", function(){ deduceStep(0); });
+      }
+      function deduceStep(step){
+        var steps=[
+          {q:"第一問：犯人係點樣入到鎖好嘅教員室？", opts:[
+            {t:"爬窗入去", ok:false, why:"窗框完好，冇爬痕。"},
+            {t:"用鎖匙開門 —— 佢本身就有鎖匙，或者用鎖匙開門嘅熟人", ok:true},
+            {t:"撬爛門鎖撞入去", ok:false, why:"門鎖完全冇撬痕，唔成立。"}
+          ]},
+          {q:"第二問：操場垃圾桶燒剩嘅紙角，證明咗啲咩？", opts:[
+            {t:"有人喺操場燒烤留低嘅垃圾", ok:false, why:"紙角上面印住數學方程式，唔係食物包裝。"},
+            {t:"犯人偷完卷之後，喺操場燒毀一份數學試卷嚟滅證", ok:true},
+            {t:"係學生燒功課洩忿", ok:false, why:"功課唔會印住期末試卷第一題。"}
+          ]},
+          {q:"第三問：綜合鞋印、借書紀錄、目擊證供同人脈 —— 真兇係邊個？", opts:[
+            {t:"大飛 —— 鞋碼 42，成日夜晚喺操場打波", ok:false, why:"大飛案發嗰晚扭親腳，成晚喺醫務室，有校工同護士作證。而且佢唔會有教員室鎖匙。"},
+            {t:"黃小明 —— 全級第一嘅學霸，最有動機偷卷", ok:false, why:"小明鞋碼得 39 號，同 42 號鞋印唔吻合；佢亦冇借過《鎖匠入門》。讀書叻，唔代表要偷卷。"},
+            {t:"高佬文 —— 補習天王，校對試卷、有教員室出入權、借過《鎖匠入門》、成日買影印紙", ok:true}
+          ]}
+        ];
+        var st=steps[step];
+        var html="<h3>推理 · 第 "+(step+1)+" / 3 步</h3><p class='body-text'>"+st.q+"</p>";
+        st.opts.forEach(function(o,i){ html+="<button class='btn quiz-opt deduce-opt' data-i='"+i+"'>"+o.t+"</button>"; });
+        openModal(html, true);
+        var btns=document.querySelectorAll(".deduce-opt");
+        for(var k=0;k<btns.length;k++){
+          btns[k].addEventListener("click", function(){
+            var o=st.opts[parseInt(this.getAttribute("data-i"),10)];
+            if(o.ok){
+              if(step<2) deduceStep(step+1); else ending("win");
+            } else {
+              addExposure(12);
+              if(S.exposure>=100){ closeModal(); return; }
+              openModal("<h3>推理俾人質疑</h3><p class='body-text'>嚴主任搖頭：「證據唔係咁用㗎。」"+(o.why||"")+"\n\n校長室嘅氣氛開始對你不利（曝光 +12）。諗清楚啲證據，再嚟過。</p><div class='actions'><button class='btn primary' id='btnRetryDeduce'>重新推理</button></div>");
+              $("btnRetryDeduce").addEventListener("click", function(){ deduceStep(0); });
+              renderHUD();
+            }
+          });
+        }
+      }
+
+      /* ================= 結局 ================= */
+      function rank(){
+        var score=clueCount()*12 + S.funny + (S.evidence?15:0) - Math.floor(S.exposure/2);
+        if(score>=95) return "S";
+        if(score>=70) return "A";
+        if(score>=45) return "B";
+        return "C";
+      }
+      function ending(type){
+        S.over=true; closeModal();
+        $("gameScreen").classList.add("hidden");
+        $("startScreen").classList.add("hidden");
+        var e=$("endScreen"); e.classList.remove("hidden");
+        var stats='<div class="score-grid"><div class="sc"><span class="v">'+clueCount()+' / 6</span><span class="k">線索</span></div><div class="sc"><span class="v">'+S.funny+'</span><span class="k">笑點</span></div><div class="sc"><span class="v">'+S.exposure+'%</span><span class="k">曝光度</span></div></div>';
+        var restart='<div class="start-actions"><button class="btn primary" onclick="location.reload()">重新開始 · 再臥底過</button></div>';
+        if(type==="win"){
+          var perfect=clueCount()>=6;
+          e.innerHTML='<div class="title-card"><span class="stamp ending-badge">任務完成</span>'+
+            '<h1 class="game-title" style="font-size:clamp(34px,8vw,54px)">真兇落網<span class="dragon">！</span></h1>'+
+            '<p class="subtitle">高佬文當場俾人拉走，賣卷集團順藤摸瓜一鑊熟</p>'+
+            '<div class="brief"><div class="brief-head">結案報告</div>'+
+            '你逐條證據攤開：42 號泥鞋印、冇撬痕嘅門鎖、教職員證借走嘅《鎖匠入門》、200 張影印收據、燒剩嘅數學卷紙角、根叔嘅目擊證供'+(S.evidence?'，仲有你喺旺角影低嘅交收鐵證相':'')+'。高佬文面色發青，終於認罪：佢校對試卷嗰陣偷印，再經四眼蛇賣俾成個跨校賣卷集團 —— 一疊普通試卷，背後原來係一整條犯罪產業鏈。\n\n'+
+            '嚴主任望住你，好耐先講：「你……唔係普通學生。」你心諗穿咗？點知佢接住講：「你係我教過，最有正義感嘅學生。」嗰一刻，你鼻子一酸。\n\n'+
+            '任務完結嗰日，你本來應該即刻撤退。但你同上頭申請 —— 留多一個禮拜，考埋個期末試，同 4B 班打埋場班際決賽。達叔喺茶餐廳笑你：「你呀，比真學生更似學生。」你笑住冇出聲。因為你知道，佢講得啱。</div>'+
+            stats+'<p style="margin-top:14px">臥底評級：<span class="rank-big">'+rank()+'</span>'+(perfect?'　·　完美破案：6 條線索集齊！':'')+'</p>'+restart+'</div>';
+        } else if(type==="exposed"){
+          e.innerHTML='<div class="title-card"><span class="stamp ending-badge">身份曝光</span>'+
+            '<h1 class="game-title" style="font-size:clamp(34px,8vw,54px)">穿煲<span class="dragon">喇！</span></h1>'+
+            '<p class="subtitle">「你根本唔係學生！」—— 任務被迫中止</p>'+
+            '<div class="brief"><div class="brief-head">撤退報告</div>'+
+            '你嘅身份俾人識穿，校方震驚，集團收到風即刻散水，線索一夜清零。上頭唯有即刻撤走你。臨走嗰朝，達叔喺校門口等你，遞俾你一串魚蛋：「唔好灰心啦，邊個臥底未穿過煲？返去寫份報告，下次再嚟過。」\n\n你望住學校大門，心入面竟然有少少唔捨得嗰班同學仔。</div>'+
+            stats+restart+'</div>';
+        } else {
+          e.innerHTML='<div class="title-card"><span class="stamp ending-badge">任務逾時</span>'+
+            '<h1 class="game-title" style="font-size:clamp(34px,8vw,54px)">集團<span class="dragon">轉移陣地</span></h1>'+
+            '<p class="subtitle">證據未齊，賣卷集團已經搬竇</p>'+
+            '<div class="brief"><div class="brief-head">撤退報告</div>'+
+            '最後一日過去，你手上嘅線索始終唔夠指證任何人。情報顯示，賣卷集團已經轉移去第二間學校。達叔拍拍你膊頭：「查案就係咁，唔係次次都趕得切。下次早啲去圖書館同操場嗰邊，嗰度先係命門。」</div>'+
+            stats+restart+'</div>';
+        }
+        window.scrollTo({top:0, behavior:"smooth"});
+      }
+
+      /* ================= 開始 ================= */
+      $("btnStart").addEventListener("click", function(){
+        newGame();
+        S.rel={jan:0, miss:0, uncle:1, pop:0};
+        S.intel={}; S.evidence=false;
+        S.forensic={matched:false, tried:{}};
+        S.noteDone=false;
+        S.affDone={jan:false, miss:false, uncle:false, dafei:false};
+        S.relReward=false;
+        LOCS.forEach(function(l){ if(S.visits[l.id]===undefined) S.visits[l.id]=0; });
+        $("startScreen").classList.add("hidden");
+        $("endScreen").classList.add("hidden");
+        $("gameScreen").classList.remove("hidden");
+        setScene("classroom");
+        renderHUD();
+        showDialogue("達叔","校工 · 你嘅拍檔","任務開始 · 入校門",
+          "第一日返學。達叔推住垃圾車喺校門口等你，扮唔識路咁撞你一下，細細聲講：「記住，你而家係中四轉校生阿星。試卷案，3 日，唔好穿煲。仲有 —— 唔好掛住查案，記得做功課。」\n\n你拉一拉唔啱身嘅校服，深呼吸，行入校門。");
+        $("choiceZone").innerHTML='<div class="choices"><button class="choice-btn" id="btnGo"><span class="no">→</span><span>行入學校，開始第一日<small>喺下面地圖揀地點行動</small></span></button></div>';
+        $("btnGo").addEventListener("click", function(){ idleDialogue(); });
+        window.scrollTo({top:0, behavior:"smooth"});
+      });
+    </script>
+    <script>
+      "use strict";
+      /* ================= 擴充二：鑑證比對 / 考試傳紙仔 / 好感度事件 ================= */
+      function fxState(){
+        if(!S.forensic) S.forensic={matched:false, tried:{}};
+        return S.forensic;
+      }
+      function affState(){
+        if(!S.affDone) S.affDone={jan:false, miss:false, uncle:false, dafei:false};
+        return S.affDone;
+      }
+      function totalRel(){ return S.rel.jan+S.rel.miss+S.rel.uncle+S.rel.pop; }
+      /* 人緣夠高 → 解鎖情報網：曝光 -10 + 筆記簿情報。回傳要附加嘅文字（冇解鎖就回傳空字串） */
+      function relRewardCheck(){
+        if(S.relReward || totalRel()<10) return "";
+        S.relReward=true; S.intel.relNet=true; addExposure(-10);
+        toast("人緣夠旺，解鎖咗同學情報網！");
+        return "\n\n【人緣解鎖 · 同學情報網】你喺學校嘅人緣夠晒旺：阿珍同大飛主動幫你放風，嚴主任嘅巡樓時間表你摸到一清二楚（曝光 -10）。同學仲爆多句：高佬文呢排成日黃昏去旺角影印舖。呢段情報，已經寫入查案筆記簿。";
+      }
+
+      /* ---------- 1. 指紋／鞋印比對（教員室門外，集齊 c1+c6 後觸發） ---------- */
+      var SUSPECTS=[
+        {id:"dafei", name:"大飛", desc:"鞋碼 42 · 成日著籃球鞋",
+         wrong:"比對結果：大飛對波鞋係直紋鞋底，同現場嘅波浪紋根本唔同；達叔喺茶餐廳收集到佢用過嘅茶杯，指紋亦完全對唔上。加上佢案發嗰晚成晚喺醫務室 —— 排除，唔係佢。"},
+        {id:"siuming", name:"黃小明", desc:"鞋碼 39 · 全級第一嘅學霸",
+         wrong:"比對結果：小明鞋碼得 39 號，細過現場鞋印成兩號，點印都印唔出嗰個印；指紋亦唔吻合。讀書叻唔代表係賊 —— 排除，唔係佢。"},
+        {id:"gao", name:"高佬文", desc:"鞋碼 42 · 補習天王，成日出入教員室",
+         right:"比對結果：鞋印嘅波浪紋深淺、右腳外側嘅磨損位，同高佬文對波鞋一模一樣；門柄採到嘅指紋，同佢喺影印舖用過嘅影印卡上面留低嘅指紋，紋型完全吻合。兩樣都對得上 —— 鎖定，賴唔甩！"}
+      ];
+      function forensicEvent(){
+        showDialogue("阿星","臥底阿 Sir · 鑑證比對","指紋／鞋印比對",
+          "你手上有兩件喺現場採到嘅樣本：教員室門外拓低嘅 42 號波浪紋泥鞋印，同你查門鎖嗰陣喺門柄採到嘅指紋。達叔幫你收集咗三個嫌疑人嘅鞋款資料同指紋樣本 —— 逐個拎嚟比對，對得上嗰個，先至鎖得住。\n\n（揀錯唔會即刻穿煲，但鑑證需時又揚眼，每次錯配曝光 +4。）");
+        compareStep();
+      }
+      function compareStep(){
+        var f=fxState();
+        var z=$("choiceZone");
+        var left=SUSPECTS.filter(function(s){ return !f.tried[s.id]; });
+        var html='<div class="choices">';
+        left.forEach(function(s,i){
+          html+='<button class="choice-btn fx-opt" data-id="'+s.id+'"><span class="no">'+(i+1)+'</span><span>比對 '+s.name+'<small>'+s.desc+'</small></span></button>';
+        });
+        html+='<button class="choice-btn fx-opt" data-id="__stop"><span class="no">→</span><span>收手，下次再嚟<small>返去揀下一個地點</small></span></button></div>';
+        z.innerHTML=html;
+        var btns=z.querySelectorAll(".fx-opt");
+        for(var k=0;k<btns.length;k++){
+          btns[k].addEventListener("click", function(){
+            var id=this.getAttribute("data-id");
+            if(id==="__stop"){
+              if(S.ap<=0){ endOfDay(); } else { idleDialogue(); renderHUD(); }
+              return;
+            }
+            var s=SUSPECTS.filter(function(x){ return x.id===id; })[0];
+            if(s.right){
+              f.matched=true; S.intel.forensic=true; addExposure(-5); addFunny(3);
+              var gains=[{t:"鑑證鎖定：高佬文",cls:"clue"},{t:"曝光 -5（心裡有底）",cls:"good"},{t:"笑點 +3",cls:"good"}];
+              var extra=relRewardCheck();
+              if(extra) gains.push({t:"人緣情報解鎖",cls:"clue"});
+              showResult(s.right+"\n\n你將比對結果逐項寫入查案筆記簿：鞋印、指紋，兩條線都指向同一個人。去到校長室嗰陣，呢頁就係你最硬淨嘅底氣。"+extra, gains);
+              renderHUD();
+            } else {
+              f.tried[s.id]=true; addExposure(4);
+              var z2=$("choiceZone");
+              z2.innerHTML='<div class="result-box bad">'+s.wrong+'</div>'+
+                '<div class="gain-row"><span class="gain bad">曝光 +4</span><span class="gain">已排除：'+s.name+'</span></div>'+
+                '<div class="choices"><button class="choice-btn" id="btnFxNext"><span class="no">→</span><span>繼續比對下一個<small>仲有嫌疑人未對</small></span></button></div>';
+              $("btnFxNext").addEventListener("click", compareStep);
+              renderHUD();
+            }
+          });
+        }
+      }
+      var _hsFx = HANDLERS.staffroom;
+      HANDLERS.staffroom = function(v){
+        if(S.clues.c1 && S.clues.c6 && !fxState().matched){ forensicEvent(); return; }
+        _hsFx(v);
+      };
+
+      /* ---------- 2. 考試傳紙仔（課室，突擊測驗之後觸發） ---------- */
+      function notePassEvent(){
+        S.noteDone=true;
+        showEvent("阿珍","同班同學 · 班長","考試傳紙仔",
+          "期末小測進行中，課室靜到得返筆尖聲。阿珍喺你前面回頭，嘴型講咗句：「大飛唔識第三題，幫手傳張紙仔俾佢！」嚴主任就企喺講台，雙眼好似雷達咁掃嚟掃去。你枱底有兩張紙仔 —— 拎啱邊張，先係學問。",
+          [
+            {t:"傳數學公式嗰張（啱嘅答案）", sub:"要過三手，先傳到大飛嗰位", run:function(){ passRounds(1); }},
+            {t:"趕時間，隨手拎起尋日英文默書嗰張傳", sub:"傳錯紙仔，後果自負", run:function(){
+              addExposure(8); addFunny(4);
+              showResult("大飛收到紙仔，照抄如儀 —— 將英文生字逐隻填入數學卷第三題。改卷嗰陣，數學阿 Sir 望住「9 × 8 = because」呆咗成分鐘。嚴主任起咗疑心，周圍望咗一輪（曝光 +8），好彩未鎖定到你。",[{t:"曝光 +8",cls:"bad"},{t:"笑點 +4",cls:"good"}], true); renderHUD();
+            }},
+            {t:"唔傳，考試要誠實", sub:"做個乖學生（今次咋）", run:function(){
+              addFunny(1);
+              showResult("你目不斜視，專心做卷。阿珍扁扁嘴，大飛喺後面抓爆頭。臥底守則冇教呢樣：幫同學作弊，算唔算違反警例？你決定唔諗，繼續做卷。",[{t:"笑點 +1",cls:"good"}]);
+            }}
+          ]);
+      }
+      function passRounds(round){
+        launchTiming({title:"傳紙仔 · 第 "+round+" / 3 手", text:"嚴主任嘅目光掃緊成個課室。等佢轉身望黑板（綠區）嗰一刻，先好將紙仔遞出去 —— 佢望住嗰陣傳，實俾佢捉住。", btn:"遞紙仔！", speed:1.3+round*0.18,
+          onDone:function(ok){
+            if(!ok){
+              addExposure(12); addFunny(3);
+              showResult("「邊個喺度傳嘢？！」嚴主任一嘢喝停全班，紙仔喺半空跌咗落地。佢行過嚟周圍望，最後警告全班一次（曝光 +12）。大飛喺後面用口型講：「唔好意思，連累你。」—— 紙仔，冇再傳落去。",[{t:"曝光 +12",cls:"bad"},{t:"笑點 +3",cls:"good"}], true); renderHUD();
+              return;
+            }
+            if(round<3){ toast("傳到第 "+round+" 手！仲差 "+(3-round)+" 手先到大飛。"); passRounds(round+1); return; }
+            S.rel.jan+=2; S.rel.pop+=1; addFunny(5); S.intel.noteHint=true;
+            var gains=[{t:"阿珍好感 +2",cls:"good"},{t:"人氣 +1（大飛）",cls:"good"},{t:"笑點 +5",cls:"good"},{t:"情報：大飛在醫務室聽到的聲音",cls:"clue"}];
+            var extra=relRewardCheck();
+            if(extra) gains.push({t:"人緣情報解鎖",cls:"clue"});
+            showResult("三手都過晒！紙仔無聲無息去到大飛手上，佢寫到眉開眼笑，仲回頭向你豎起手指公。放學嗰陣佢細細聲同你講返件事：案發嗰晚佢喺醫務室瞓唔着，迷迷糊糊聽到走廊有人哼住補習廣告歌行過 —— 同根叔嘅講法，完全對得上。你將呢句寫入筆記簿。"+extra, gains);
+            renderHUD();
+          }});
+      }
+      var _hcNote = HANDLERS.classroom;
+      HANDLERS.classroom = function(v){
+        if(S.quizDone && !S.noteDone && v>=4){ notePassEvent(); return; }
+        _hcNote(v);
+      };
+
+      /* ---------- 3. 好感度事件（融入各大地點嘅日常空檔） ---------- */
+      var AFF={
+        jan:{locs:["classroom","corridor"], who:"阿珍", role:"同班同學 · 班長", relKey:"jan", title:"阿珍俾人笑到眼紅",
+          text:"小息嗰陣，幾個男仔喺走廊笑阿珍「書呆子、擦鞋珍」，佢抱住疊功課企喺度，眼圈紅晒。你行過，啱啱撞到呢一幕。",
+          choices:[
+            {t:"行埋去，用差人調停嗰套同班男仔講道理", sub:"唔使郁手，氣場夠晒", rel:2, funny:2, result:"你企喺中間，聲線唔大但字字清楚：「笑人嗰陣，有冇諗過自己第日都要人幫？」班男仔俾你嗰種「見慣場面」嘅氣場震住，訕訕然散開。阿珍細細聲講：「你頭先……好型。」"},
+            {t:"喺隔籬扮鬼臉，氹返佢笑", rel:1, funny:4, result:"你即場扮嚴主任巡樓嗰個樣，扮到十足十，阿珍忍唔住「噗」一聲笑出嚟，眼淚都笑埋出嚟。班男仔見冇癮，自動散水。"},
+            {t:"扮睇唔到，行開算數", rel:-1, result:"你低頭行過。阿珍望住你背影，冇出聲。成堂你都冇心機聽書 —— 臥底要低調，但低調同冷漠，係兩回事。你記住咗呢種感覺。"}
+          ]},
+        miss:{locs:["library","classroom"], who:"Miss Ho", role:"英文老師 · 和藹但眼利", relKey:"miss", title:"Miss Ho 唞唔到氣",
+          text:"Miss Ho 獨自坐喺圖書館角落，面前杯茶凍晒。啱啱嚴主任當住成班老師面話佢「太縱學生，冇啲威嚴」。佢見到你，勉強笑一笑：「阿星，係咪我真係唔識教書？」",
+          choices:[
+            {t:"認真答佢：嗰日突擊測驗，全班肯溫書，係因為佢教得入腦", sub:"講事實，唔擦鞋", rel:2, funny:1, result:"你將嗰日測驗嘅事講返俾佢聽：佢寫喺黑板嘅口訣，全班到而家都記得。Miss Ho 聽到眼濕濕：「多謝你，阿星。你唔似得嗰啲淨係識擦鞋嘅人。」佢重新斟過杯熱茶，成個人精神返。"},
+            {t:"借本笑話書俾佢，話睇完包冇事", rel:1, funny:3, result:"你喺書架抽咗本《笑話大全》遞俾佢：「老師，邊個唔開心就睇第三十頁。」Miss Ho 翻開睇咗兩則，終於笑出聲：「你呀，真係唔似一個中四學生。」你心裡一驚，佢補多句：「似個小大人。」好險。"},
+            {t:"「做老師係咁㗎啦，唔好咁認真。」", rel:-1, funny:1, result:"Miss Ho 愣咗一愣，笑笑口冇再講嘢，轉身去備課。你講完先知衰咗：人哋唔開心嗰陣，「唔好咁認真」係最冇用嘅一句說話。呢課，唔係英文，係做人。"}
+          ]},
+        uncle:{locs:["teashop"], who:"達叔", role:"拍檔 · 扮校工", relKey:"uncle", title:"達叔冇錢找數",
+          text:"茶餐廳老闆叉住腰：「達哥，你上個月嗰三張單仲未找㗎！」達叔摸勻全身口袋，得返兩個五毫子，尷尬到耳仔紅。你就坐喺佢隔籬卡位，成件事睇在眼內。",
+          choices:[
+            {t:"幫佢頂埋呢餐，順手清埋一張舊單", sub:"拍檔，就係呢啲時候用嘅", rel:2, funny:2, result:"你掏錢幫達叔找咗數。達叔望住你，好半天先講：「阿星，我做咗咁多年臥底接應，冇邊個後生仔會記得我食飯冇錢。你呢個拍檔，我認定咗喇。」講完佢將自己碟西多士推晒俾你，一塊都冇留。"},
+            {t:"幫口同老闆講數：達叔月尾出糧一定清", rel:1, funny:3, result:"你用談判專家嗰套同老闆斟酌：先找一半，月尾清尾數，老闆竟然點頭。達叔喺隔籬細細聲：「你嗰套邊度學返嚟㗎？」你答：「電視囉。」"},
+            {t:"喺隔籬笑佢：「達叔，你真係靠得住……住先笑。」", rel:-1, result:"達叔自己訕笑住同老闆陪罪，最後押低咗佢塊勞力士（假嘅）先走得甩。出到門口佢冇嬲你，但嗰句「唉，後生仔」入面，有少少失望。你有啲後悔。"}
+          ]},
+        dafei:{locs:["playground","tuckshop"], who:"大飛", role:"同班同學 · 波牛兼飛仔", relKey:"pop", title:"大飛死撐落場",
+          text:"大飛隻右腳仲包住繃帶，但佢死都要落場打波：「班際賽冇我點得呀！」佢起跳嗰陣明顯就住就住，落地嗰下仲痛到面青。你企喺場邊，睇到一清二楚。",
+          choices:[
+            {t:"叫停佢，用急救常識幫佢重新包紮", sub:"順便同佢講：英雄唔係咁做嘅", rel:2, funny:2, result:"你半扶半拖將大飛拉返場邊，用受過訓練嘅手法幫佢重新包紮固定，仲講咗句：「真係勁嘅人，識得留力打決賽。」大飛望住自己隻腳，點點頭：「兄弟，你係第一個唔笑我死撐嘅人。」"},
+            {t:"陪佢坐冷板凳，一齊做啦啦隊嗌到拆天", rel:1, funny:4, result:"你陪大飛坐喺場邊，兩個傷兵（佢傷腳，你傷面子）嗌加油嗌到聲沙，仲自創咗套打氣舞。場入面班隊友笑到冇力，但士氣奇蹟地升到最高，嗰場波竟然贏咗。"},
+            {t:"笑佢：「波牛變傷兵，威啦你。」", rel:-1, exposure:4, result:"大飛面色一沉，自己一拐一拐行開。隔離有同學細細聲：「新嚟嗰個，講嘢都幾涼薄。」你嘅學生形象，扣咗少少分（曝光 +4）。有時一句玩笑，代價唔係笑點。"}
+          ]}
+      };
+      function runAffinity(key){
+        var A=AFF[key]; affState()[key]=true;
+        showEvent(A.who, A.role, A.title, A.text, A.choices.map(function(c){
+          return {t:c.t, sub:c.sub||"", run:function(){
+            if(c.rel>=0) S.rel[A.relKey]+=c.rel;
+            else S.rel[A.relKey]=Math.max(0, S.rel[A.relKey]+c.rel);
+            if(c.funny) addFunny(c.funny);
+            if(c.exposure) addExposure(c.exposure);
+            var gains=[{t:A.who+" 好感 "+(c.rel>=0?"+":"")+c.rel, cls:c.rel>=0?"good":"bad"}];
+            if(c.funny) gains.push({t:"笑點 +"+c.funny, cls:"good"});
+            if(c.exposure) gains.push({t:"曝光 +"+c.exposure, cls:"bad"});
+            var extra=relRewardCheck();
+            if(extra) gains.push({t:"人緣情報解鎖", cls:"clue"});
+            showResult(c.result+extra, gains, c.rel<0);
+            renderHUD();
+          }};
+        }));
+      }
+      var _genericAff = genericEvent;
+      genericEvent = function(locId){
+        var done=affState(), key=null;
+        ["jan","miss","uncle","dafei"].forEach(function(k){
+          if(!key && !done[k] && AFF[k].locs.indexOf(locId)>=0) key=k;
+        });
+        if(key){ runAffinity(key); return; }
+        _genericAff(locId);
+      };
+
+      /* ---------- 地圖提示旗：鑑證比對 / 傳紙仔 ---------- */
+      var _rmFx = renderMap;
+      renderMap = function(){
+        _rmFx();
+        if(!S || S.over || S.ap<=0) return;
+        var btns=$("mapGrid").children;
+        for(var i=0;i<btns.length && i<LOCS.length;i++){
+          var flagEl=btns[i].querySelector(".loc-flag");
+          if(!flagEl) continue;
+          if(LOCS[i].id==="staffroom" && S.clues.c1 && S.clues.c6 && !fxState().matched)
+            flagEl.textContent="有料到：鑑證比對";
+          else if(LOCS[i].id==="classroom" && S.quizDone && !S.noteDone)
+            flagEl.textContent="有料到：考試傳紙仔";
+        }
+      };
+    </script>
+  </body>
+</html>
